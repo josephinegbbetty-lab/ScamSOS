@@ -2265,10 +2265,10 @@
           </div>
         </section>
 
-        <!-- Downloadable Standalone HTML Bar -->
-        <footer class="download-footer" aria-label="Save offline copy">
+        <!-- Owner-Only Downloadable Standalone HTML Bar (hidden from public view) -->
+        <footer id="downloadFooter" class="download-footer hidden" aria-label="Owner offline export">
           <p class="download-footer-text">
-            Want to keep or share this tool? Download it as one standalone HTML file.
+            Owner only (hidden from public users): Download this tool as one standalone HTML file.
           </p>
           <button type="button" id="downloadHtmlBtn" class="download-html-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2340,6 +2340,10 @@
               }
             }
           });
+          var cloneDownloadFooter = clone.querySelector("#downloadFooter");
+          if (cloneDownloadFooter && cloneDownloadFooter.parentNode) {
+            cloneDownloadFooter.parentNode.removeChild(cloneDownloadFooter);
+          }
           return "<!doctype html>\n" + clone.outerHTML;
         }
 
@@ -3810,12 +3814,26 @@
         }
 
         /* -------------------------------------------------------
-         * Download Standalone HTML File
+         * Owner-Only Download Standalone HTML File
          * ----------------------------------------------------- */
+        var downloadFooter = document.getElementById("downloadFooter");
         var downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
         var downloadStatusMsg = document.getElementById("downloadStatusMsg");
 
-        if (downloadHtmlBtn) {
+        function isOwnerWorkspace() {
+          var host = String(window.location.hostname || "").toLowerCase();
+          return (
+            host.indexOf("ais-dev-") === 0 ||
+            host === "localhost" ||
+            host === "127.0.0.1"
+          );
+        }
+
+        if (downloadFooter && isOwnerWorkspace()) {
+          downloadFooter.classList.remove("hidden");
+        }
+
+        if (downloadHtmlBtn && isOwnerWorkspace()) {
           downloadHtmlBtn.addEventListener("click", function () {
             var blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
             var blobUrl = URL.createObjectURL(blob);
