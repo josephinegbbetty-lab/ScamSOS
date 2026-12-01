@@ -1,0 +1,6 @@
+{
+  "name": "Scam Check & Golden Hour",
+  "description": "Check if a message or call is a scam, follow a 60-minute Golden Hour action plan, create a bank report, and view the Fraud Team dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

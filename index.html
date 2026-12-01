@@ -1,0 +1,3852 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scam Check &amp; Golden Hour</title>
+    <meta
+      name="description"
+      content="Check if a message or call is a scam, follow a 60-minute Golden Hour action plan, create a bank report, and view the Fraud Team dashboard."
+    />
+    <meta property="og:title" content="Scam Check & Golden Hour" />
+    <meta
+      property="og:description"
+      content="Check if a message or call is a scam, follow a 60-minute Golden Hour action plan, create a bank report, and view the Fraud Team dashboard."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #f3f5f8;
+        --bg-surface: #ffffff;
+        --bg-subtle: #eef2f6;
+        --bg-inset: #f8fafc;
+        --text-ink: #0f172a;
+        --text-body: #1e293b;
+        --text-muted: #475569;
+        --border-line: #dce3ec;
+        --border-input: #94a3b8;
+        --border-strong: #475569;
+
+        --accent-navy: #0b3b66;
+        --accent-navy-hover: #082b4b;
+        --accent-navy-tint: #eef5fc;
+        --accent-navy-border: #bfd6ec;
+
+        --green-bg: #ecfdf5;
+        --green-border: #10b981;
+        --green-text: #065f46;
+
+        --amber-bg: #fffbeb;
+        --amber-border: #d97706;
+        --amber-text: #92400e;
+
+        --red-bg: #fef2f2;
+        --red-border: #dc2626;
+        --red-text: #991b1b;
+
+        --pbi-header: #111827;
+        --pbi-gold: #f2c811;
+
+        --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 30px -14px rgba(15, 23, 42, 0.09);
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+        --shadow-cta: 0 6px 16px -6px rgba(11, 59, 102, 0.42);
+
+        --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --font-body: "Public Sans", system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+        --radius-sm: 9px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        background-image: radial-gradient(ellipse 120% 340px at 50% 0%, rgba(11, 59, 102, 0.06), transparent);
+        background-repeat: no-repeat;
+        color: var(--text-ink);
+        font-family: var(--font-body);
+        font-size: 1.125rem;
+        line-height: 1.55;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Focus accessibility */
+      :focus-visible {
+        outline: 3px solid var(--accent-navy);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Layout Container */
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .top-header {
+        position: sticky;
+        top: 0;
+        z-index: 35;
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-line);
+      }
+
+      .top-header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text-ink);
+        margin: 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(145deg, var(--accent-navy), #14538e);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 8px -2px rgba(11, 59, 102, 0.35);
+        flex-shrink: 0;
+      }
+
+      /* Desktop Tab Strip */
+      .desktop-tabs {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-line);
+        border-radius: 11px;
+      }
+
+      .tab-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 700;
+        padding: 8px 15px;
+        min-height: 40px;
+        border-radius: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .tab-btn:hover {
+        color: var(--text-ink);
+        background-color: rgba(255, 255, 255, 0.72);
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background-color: var(--accent-navy);
+        color: #ffffff;
+        box-shadow: 0 2px 8px -2px rgba(11, 59, 102, 0.36);
+      }
+
+      .start-over-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background-color: var(--bg-surface);
+        color: var(--text-ink);
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 700;
+        padding: 8px 15px;
+        min-height: 42px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-sm);
+        transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+      }
+
+      .start-over-btn:hover {
+        background-color: var(--text-ink);
+        border-color: var(--text-ink);
+        color: #ffffff;
+      }
+
+      .start-over-btn:active {
+        transform: scale(0.98);
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 26px 16px 96px;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+        animation: panelFadeIn 0.2s ease-out;
+      }
+
+      @keyframes panelFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .narrow-focus {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+
+      /* Typography */
+      .page-heading {
+        font-family: var(--font-display);
+        font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+        font-weight: 800;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+        color: var(--text-ink);
+        margin: 0 0 10px;
+        text-wrap: balance;
+      }
+
+      .page-lead {
+        font-size: 1.125rem;
+        color: var(--text-muted);
+        margin: 0 0 26px;
+        max-width: 62ch;
+        line-height: 1.6;
+      }
+
+      /* Single-Elevation Surface Card */
+      .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-line);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .card + .card,
+      .section-gap {
+        margin-top: 24px;
+      }
+
+      /* Form Elements - Big, Refined & High Contrast */
+      .field-label {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--text-ink);
+        margin-bottom: 10px;
+      }
+
+      .field-hint {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
+
+      .text-area,
+      .text-input,
+      .select-input {
+        width: 100%;
+        background-color: #ffffff;
+        color: var(--text-ink);
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-md);
+        font-family: var(--font-body);
+        font-size: 1.1rem;
+        line-height: 1.55;
+        padding: 13px 16px;
+        min-height: 52px;
+        box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      }
+
+      .select-input {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 44px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        background-size: 18px;
+        cursor: pointer;
+      }
+
+      .text-area {
+        min-height: 146px;
+        resize: vertical;
+      }
+
+      .text-area:hover,
+      .text-input:hover,
+      .select-input:hover {
+        border-color: var(--border-strong);
+      }
+
+      .text-area:focus,
+      .text-input:focus,
+      .select-input:focus {
+        border-color: var(--accent-navy);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(11, 59, 102, 0.14), inset 0 1px 2px rgba(15, 23, 42, 0.03);
+      }
+
+      .text-area::placeholder,
+      .text-input::placeholder {
+        color: #64748b;
+      }
+
+      /* Large Touch Checkbox List */
+      .checkbox-group-title {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--text-ink);
+        margin: 24px 0 12px;
+      }
+
+      .checkbox-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        min-height: 58px;
+        border: 1.5px solid var(--border-line);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-inset);
+        cursor: pointer;
+        user-select: none;
+        transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .check-row:hover {
+        border-color: var(--border-input);
+        background-color: #ffffff;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .check-row.checked {
+        border-color: var(--accent-navy);
+        background-color: var(--accent-navy-tint);
+        box-shadow: 0 0 0 1px var(--accent-navy);
+      }
+
+      .check-row input[type="checkbox"],
+      .step-item input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        border: 2px solid var(--border-strong);
+        border-radius: 7px;
+        background-color: #ffffff;
+        cursor: pointer;
+        margin: 0;
+        display: inline-grid;
+        place-content: center;
+        transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .check-row input[type="checkbox"]::after,
+      .step-item input[type="checkbox"]::after {
+        content: "";
+        width: 14px;
+        height: 14px;
+        opacity: 0;
+        transform: scale(0.7);
+        transition: opacity 0.12s ease, transform 0.12s ease;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .check-row input[type="checkbox"]:checked {
+        background-color: var(--accent-navy);
+        border-color: var(--accent-navy);
+      }
+
+      .step-item input[type="checkbox"]:checked {
+        background-color: var(--green-text);
+        border-color: var(--green-text);
+      }
+
+      .check-row input[type="checkbox"]:checked::after,
+      .step-item input[type="checkbox"]:checked::after {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .check-row-text {
+        font-size: 1.07rem;
+        font-weight: 600;
+        color: var(--text-ink);
+        line-height: 1.35;
+      }
+
+      /* Primary & Secondary Action Buttons */
+      .btn-primary {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 56px;
+        padding: 14px 28px;
+        background: linear-gradient(180deg, #0d4578 0%, var(--accent-navy) 100%);
+        color: #ffffff;
+        border: 1px solid var(--accent-navy-hover);
+        border-radius: var(--radius-md);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: var(--shadow-cta);
+        transition: background 0.16s ease, transform 0.1s ease, box-shadow 0.16s ease;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(180deg, var(--accent-navy) 0%, var(--accent-navy-hover) 100%);
+        box-shadow: 0 8px 20px -6px rgba(11, 59, 102, 0.52);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.99);
+      }
+
+      .btn-secondary {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 12px 22px;
+        background-color: var(--bg-surface);
+        color: var(--text-ink);
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-md);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: var(--shadow-sm);
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--bg-subtle);
+        border-color: var(--text-ink);
+      }
+
+      .btn-secondary:active {
+        transform: scale(0.99);
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .btn-row > * {
+        flex: 1 1 220px;
+      }
+
+      /* Inline Validation / Helper Notice */
+      .notice-box {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--amber-border);
+        background-color: var(--amber-bg);
+        color: var(--amber-text);
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .notice-box.notice-success {
+        border-color: var(--green-border);
+        background-color: var(--green-bg);
+        color: var(--green-text);
+      }
+
+      /* Check Result Banner (Green / Amber / Red) */
+      .result-card {
+        margin-top: 24px;
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        border: 1.5px solid var(--border-line);
+        box-shadow: var(--shadow-card);
+      }
+
+      .result-card.result-green {
+        background-color: var(--green-bg);
+        border-color: var(--green-border);
+        color: var(--green-text);
+      }
+
+      .result-card.result-amber {
+        background-color: var(--amber-bg);
+        border-color: var(--amber-border);
+        color: var(--amber-text);
+      }
+
+      .result-card.result-red {
+        background-color: var(--red-bg);
+        border-color: var(--red-border);
+        color: var(--red-text);
+      }
+
+      .result-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+
+      .result-icon-well {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(255, 255, 255, 0.8);
+        border: 1px solid currentColor;
+        flex-shrink: 0;
+      }
+
+      .result-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+
+      .result-title {
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .result-reason {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 0 0 12px;
+        line-height: 1.48;
+      }
+
+      .result-meta {
+        font-size: 0.96rem;
+        font-weight: 600;
+        opacity: 0.92;
+        margin: 0 0 20px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Fixed Safety Banner on Act, Ask Helper & Report Tabs */
+      .safety-call-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background-color: var(--red-bg);
+        border: 1.5px solid #fca5a5;
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        color: var(--red-text);
+        margin-bottom: 24px;
+        box-shadow: 0 1px 2px rgba(153, 27, 27, 0.05);
+      }
+
+      .safety-icon-well {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #fee2e2;
+        border: 1px solid #fca5a5;
+        color: var(--red-text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .safety-call-box svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      .safety-call-text {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.42;
+      }
+
+      /* Act Tab Two-Column Layout on Desktop */
+      .act-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      /* Golden Hour Timer Card */
+      .timer-card {
+        background: linear-gradient(155deg, #0b192c 0%, #102a43 100%);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-lg);
+        padding: 26px 24px;
+        box-shadow: 0 16px 34px -14px rgba(11, 25, 44, 0.45);
+      }
+
+      .timer-label {
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #93c5fd;
+        margin: 0 0 8px;
+      }
+
+      .timer-clock {
+        font-family: var(--font-mono);
+        font-size: clamp(2.85rem, 6vw, 3.85rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        line-height: 1.06;
+        margin: 0 0 12px;
+        color: #ffffff;
+      }
+
+      .timer-progress-text {
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        margin: 0 0 14px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .timer-progress-track {
+        width: 100%;
+        height: 10px;
+        background-color: rgba(255, 255, 255, 0.16);
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 22px;
+      }
+
+      .timer-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #38bdf8 0%, #34d399 100%);
+        width: 0%;
+        transition: width 0.25s ease;
+      }
+
+      .timer-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .timer-btn {
+        appearance: none;
+        flex: 1 1 130px;
+        min-height: 48px;
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        border: 1.5px solid #ffffff;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .timer-btn:active {
+        transform: scale(0.98);
+      }
+
+      .timer-btn-primary {
+        background-color: #ffffff;
+        color: var(--text-ink);
+      }
+
+      .timer-btn-primary:hover {
+        background-color: #e2e8f0;
+      }
+
+      .timer-btn-ghost {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.34);
+      }
+
+      .timer-btn-ghost:hover {
+        background-color: rgba(255, 255, 255, 0.14);
+        border-color: #ffffff;
+      }
+
+      /* Action Steps Checklist */
+      .steps-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .steps-title {
+        font-family: var(--font-display);
+        font-size: 1.32rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0;
+        color: var(--text-ink);
+      }
+
+      .step-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 18px;
+        min-height: 58px;
+        border: 1.5px solid var(--border-line);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-inset);
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .step-item:hover {
+        border-color: var(--border-input);
+        background-color: #ffffff;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .step-item.done {
+        background-color: var(--green-bg);
+        border-color: var(--green-border);
+      }
+
+      .step-item input[type="checkbox"] {
+        margin-top: 2px;
+      }
+
+      .step-content {
+        flex: 1;
+      }
+
+      .step-title {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--text-ink);
+        margin-bottom: 4px;
+      }
+
+      .step-item.done .step-title {
+        text-decoration: line-through;
+        color: var(--green-text);
+      }
+
+      .step-desc {
+        display: block;
+        font-size: 0.98rem;
+        color: var(--text-muted);
+        line-height: 1.48;
+      }
+
+      /* Report Form */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .report-output {
+        margin-top: 24px;
+        padding: 22px;
+        background-color: var(--bg-inset);
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-md);
+      }
+
+      .report-pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: var(--font-mono);
+        font-size: 0.94rem;
+        line-height: 1.65;
+        color: var(--text-ink);
+        background-color: #ffffff;
+        padding: 16px;
+        border: 1px solid var(--border-line);
+        border-radius: var(--radius-sm);
+      }
+
+      .ms-form-config {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-line);
+      }
+
+      .link-toggle-btn {
+        appearance: none;
+        background: none;
+        border: none;
+        padding: 8px 0;
+        color: var(--accent-navy);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      .link-toggle-btn:hover {
+        color: var(--accent-navy-hover);
+      }
+
+      /* Fraud Team Power BI Dashboard */
+      .pbi-frame {
+        background-color: #f3f5f8;
+        border: 1px solid var(--border-line);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+      }
+
+      .pbi-chrome {
+        background-color: #111827;
+        color: #ffffff;
+        padding: 11px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .pbi-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .pbi-logo-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 18px;
+      }
+
+      .pbi-logo-bars span {
+        display: block;
+        width: 4px;
+        background-color: var(--pbi-gold);
+        border-radius: 1px;
+      }
+
+      .pbi-logo-bars span:nth-child(1) {
+        height: 9px;
+        opacity: 0.75;
+      }
+      .pbi-logo-bars span:nth-child(2) {
+        height: 14px;
+        opacity: 0.9;
+      }
+      .pbi-logo-bars span:nth-child(3) {
+        height: 18px;
+      }
+
+      .pbi-title {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .pbi-blue-banner {
+        background: linear-gradient(90deg, #93c5fd 0%, #bfdbfe 100%);
+        color: #0f172a;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border-bottom: 1px solid #93c5fd;
+      }
+
+      .pbi-banner-map {
+        width: 112px;
+        height: 58px;
+        border-radius: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid #1e3a8a;
+        background-color: #0b1628;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pbi-banner-heading {
+        flex: 1;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+        margin: 0;
+        padding-right: 40px;
+      }
+
+      .pbi-body {
+        padding: 16px;
+        background-color: #f3f5f8;
+      }
+
+      .pbi-top-band {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+        align-items: stretch;
+      }
+
+      .pbi-demo-card {
+        background-color: #fef08a;
+        border: 1px solid #ca8a04;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pbi-slicers-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-items: end;
+      }
+
+      .pbi-slicer-field {
+        min-width: 0;
+      }
+
+      .pbi-slicer-label {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+      }
+
+      .pbi-slicer-select,
+      .pbi-date-input {
+        width: 100%;
+        min-height: 42px;
+        padding: 6px 10px;
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text-ink);
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pbi-slicer-select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 34px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 15px;
+        cursor: pointer;
+      }
+
+      .pbi-date-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .pbi-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .pbi-kpi-card {
+        background-color: #ffffff;
+        border: 1px solid #dbe2ea;
+        border-radius: 10px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pbi-kpi-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #475569;
+        margin: 0 0 6px;
+      }
+
+      .pbi-kpi-value {
+        font-family: var(--font-display);
+        font-size: 1.9rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: #0f172a;
+        margin: 0;
+        line-height: 1.1;
+      }
+
+      .pbi-charts-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .pbi-chart-card {
+        background-color: #ffffff;
+        border: 1px solid #dbe2ea;
+        border-radius: 10px;
+        padding: 16px 18px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pbi-chart-title {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 14px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 165px 1fr 56px;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 9px;
+      }
+
+      .bar-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .bar-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #334155;
+        text-align: right;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .bar-track {
+        height: 16px;
+        background-color: #f1f5f9;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background-color: #118dff;
+        border-radius: 3px;
+        transition: width 0.25s ease;
+      }
+
+      .bar-val {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #334155;
+      }
+
+      .bar-axis {
+        display: grid;
+        grid-template-columns: 165px 1fr 56px;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .bar-axis-ticks {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: #64748b;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Donut + Legend */
+      .donut-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .donut-svg {
+        width: 210px;
+        height: 210px;
+        flex-shrink: 0;
+      }
+
+      .donut-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 175px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.84rem;
+        color: #334155;
+      }
+
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .legend-count {
+        margin-left: auto;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: #64748b;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Line Chart */
+      .line-chart-svg {
+        width: 100%;
+        height: 230px;
+        display: block;
+      }
+
+      /* Table */
+      .table-wrap {
+        overflow-x: auto;
+        max-height: 260px;
+        overflow-y: auto;
+      }
+
+      .pbi-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+
+      .pbi-table th,
+      .pbi-table td {
+        text-align: left;
+        padding: 8px 9px;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+      }
+
+      .pbi-table tbody tr:hover td {
+        background-color: #f8fafc;
+      }
+
+      .pbi-table th {
+        position: sticky;
+        top: 0;
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #0f172a;
+        background-color: #ffffff;
+        border-bottom: 2px solid #cbd5e1;
+      }
+
+      .pbi-table td.num,
+      .pbi-table th.num {
+        text-align: right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pbi-iframe-box {
+        width: 100%;
+        height: 620px;
+        border: 0;
+        display: block;
+        background-color: #ffffff;
+      }
+
+      /* Mobile Bottom Thumb Navigation (<= 10% viewport height) */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-line);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        height: 60px;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .mobile-tab-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 48px;
+        color: var(--text-muted);
+        font-family: var(--font-display);
+        font-size: 0.7rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        padding: 4px 2px;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .mobile-tab-btn svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .mobile-tab-btn[aria-selected="true"] {
+        color: var(--accent-navy);
+        background-color: var(--accent-navy-tint);
+        box-shadow: inset 0 2.5px 0 var(--accent-navy);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Ask Helper Tab Styles */
+      .suggested-questions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .suggested-q-btn {
+        appearance: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        width: 100%;
+        min-height: 52px;
+        padding: 13px 18px;
+        background-color: var(--bg-surface);
+        color: var(--accent-navy);
+        border: 1.5px solid var(--accent-navy-border);
+        border-radius: var(--radius-md);
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.38;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      }
+
+      .suggested-q-btn:hover {
+        background-color: var(--accent-navy-tint);
+        border-color: var(--accent-navy);
+        transform: translateY(-1px);
+      }
+
+      .suggested-q-arrow {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        opacity: 0.72;
+      }
+
+      .helper-links-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .helper-newtab-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 16px;
+        background-color: var(--bg-surface);
+        color: var(--accent-navy);
+        border: 1.5px solid var(--accent-navy-border);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 0.96rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: var(--shadow-sm);
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .helper-newtab-link:hover {
+        background-color: var(--accent-navy-tint);
+        border-color: var(--accent-navy);
+      }
+
+      .helper-frame {
+        border: 1px solid var(--border-line);
+        border-radius: var(--radius-lg);
+        background-color: var(--bg-surface);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+      }
+
+      .helper-chrome {
+        background: linear-gradient(135deg, #0b192c 0%, var(--accent-navy) 100%);
+        color: #ffffff;
+        padding: 15px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .helper-chrome-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .helper-messages {
+        height: 360px;
+        overflow-y: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background-color: var(--bg-inset);
+      }
+
+      .chat-msg {
+        max-width: 86%;
+        padding: 13px 17px;
+        border-radius: 14px;
+        font-size: 1.03rem;
+        line-height: 1.52;
+      }
+
+      .chat-msg.bot {
+        align-self: flex-start;
+        background-color: var(--bg-surface);
+        color: var(--text-ink);
+        border: 1px solid var(--border-line);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .chat-msg.user {
+        align-self: flex-end;
+        background-color: var(--accent-navy);
+        color: #ffffff;
+        box-shadow: 0 4px 12px -4px rgba(11, 59, 102, 0.35);
+      }
+
+      .chat-sender {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin-bottom: 4px;
+        opacity: 0.78;
+      }
+
+      .helper-input-bar {
+        display: flex;
+        gap: 10px;
+        padding: 14px 16px;
+        background-color: var(--bg-surface);
+        border-top: 1px solid var(--border-line);
+      }
+
+      .helper-input {
+        flex: 1;
+        min-height: 48px;
+        padding: 10px 14px;
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-body);
+        font-size: 1.04rem;
+        color: var(--text-ink);
+        background-color: #ffffff;
+      }
+
+      .helper-input:focus {
+        border-color: var(--accent-navy);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(11, 59, 102, 0.14);
+      }
+
+      .helper-send-btn {
+        appearance: none;
+        min-height: 48px;
+        padding: 10px 22px;
+        background-color: var(--accent-navy);
+        color: #ffffff;
+        border: 1px solid var(--accent-navy-hover);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease;
+      }
+
+      .helper-send-btn:hover {
+        background-color: var(--accent-navy-hover);
+      }
+
+      .helper-iframe {
+        width: 100%;
+        height: 460px;
+        border: 0;
+        display: block;
+        background-color: #ffffff;
+      }
+
+      /* Download Standalone HTML Bar */
+      .download-footer {
+        margin-top: 36px;
+        padding: 20px 24px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-line);
+        border-radius: var(--radius-lg);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .download-footer-text {
+        margin: 0;
+        font-size: 0.98rem;
+        color: var(--text-muted);
+      }
+
+      .download-html-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 10px 18px;
+        background-color: var(--bg-inset);
+        color: var(--text-ink);
+        border: 1.5px solid var(--border-input);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .download-html-btn:hover {
+        border-color: var(--text-ink);
+        background-color: var(--bg-subtle);
+      }
+
+      .download-html-btn:active {
+        transform: scale(0.98);
+      }
+
+      .download-status {
+        width: 100%;
+        margin: 2px 0 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--green-text);
+      }
+
+      /* Responsive Breakpoints */
+      @media (min-width: 768px) {
+        .main-content {
+          padding: 40px 24px 80px;
+        }
+        .card {
+          padding: 28px;
+        }
+        .checkbox-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .act-layout {
+          grid-template-columns: 340px 1fr;
+        }
+        .form-grid-two {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+        .pbi-top-band {
+          grid-template-columns: 190px 1fr;
+        }
+        .pbi-slicers-row {
+          grid-template-columns: 1fr 1fr 1.25fr;
+        }
+        .pbi-charts-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (min-width: 860px) {
+        .desktop-tabs {
+          display: flex;
+        }
+        .mobile-bottom-nav {
+          display: none;
+        }
+        .main-content {
+          padding: 40px 24px 64px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Bar -->
+      <header class="top-header">
+        <div class="top-header-inner">
+          <h1 class="brand-title">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <span>Scam Check</span>
+          </h1>
+
+          <nav class="desktop-tabs" aria-label="Main sections">
+            <button type="button" class="tab-btn" data-tab="check" aria-selected="true">
+              Check
+            </button>
+            <button type="button" class="tab-btn" data-tab="act" aria-selected="false">
+              Act
+            </button>
+            <button type="button" class="tab-btn" data-tab="ask-helper" aria-selected="false">
+              Ask Helper
+            </button>
+            <button type="button" class="tab-btn" data-tab="report" aria-selected="false">
+              Report
+            </button>
+            <button type="button" class="tab-btn" data-tab="fraud-team" aria-selected="false">
+              Fraud Team
+            </button>
+          </nav>
+
+          <button type="button" id="startOverBtn" class="start-over-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Start over</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+        <!-- TAB 1: CHECK -->
+        <section id="panel-check" class="tab-panel active narrow-focus" aria-labelledby="heading-check">
+          <h2 id="heading-check" class="page-heading">Is this a scam?</h2>
+          <p class="page-lead">
+            Tell us what happened in plain words and tick any boxes that match. We will check the risk right away.
+          </p>
+
+          <div class="card">
+            <label for="scamDescription" class="field-label">
+              What happened? Describe it in your own words.
+            </label>
+            <textarea
+              id="scamDescription"
+              class="text-area"
+              placeholder="Example: Someone called saying my bank card was blocked and asked for my 6-digit code."
+            ></textarea>
+
+            <div class="checkbox-group-title">Tick anything that happened:</div>
+            <div class="checkbox-grid" id="checkSignals">
+              <label class="check-row">
+                <input type="checkbox" name="signal" value="otp" />
+                <span class="check-row-text">Asked for OTP or password</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="signal" value="pressure" />
+                <span class="check-row-text">Pressured me to act fast</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="signal" value="move_money" />
+                <span class="check-row-text">Asked me to move money</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="signal" value="link" />
+                <span class="check-row-text">Unknown link or attachment</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="signal" value="prize" />
+                <span class="check-row-text">Promised a prize or profit</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="signal" value="sent_money" />
+                <span class="check-row-text">I already sent money</span>
+              </label>
+            </div>
+
+            <div id="checkValidationMsg" class="notice-box hidden" role="alert">
+              Please describe what happened or tick at least one box above before checking.
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="checkNowBtn" class="btn-primary">
+                Check now
+              </button>
+            </div>
+          </div>
+
+          <!-- Scoring Result -->
+          <div id="checkResultCard" class="result-card hidden" aria-live="polite">
+            <div class="result-header">
+              <span class="result-icon-well" aria-hidden="true">
+                <svg id="resultIcon" class="result-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></svg>
+              </span>
+              <h3 id="resultTitle" class="result-title"></h3>
+            </div>
+            <p id="resultReason" class="result-reason"></p>
+            <p id="resultMeta" class="result-meta"></p>
+            <button type="button" id="goToActBtn" class="btn-primary">
+              See what to do next
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 2: ACT -->
+        <section id="panel-act" class="tab-panel" aria-labelledby="heading-act">
+          <h2 id="heading-act" class="page-heading">Your 60-minute action plan</h2>
+          <p class="page-lead">
+            Follow these steps one by one. Fast action in the first hour gives your bank the best chance to protect your money.
+          </p>
+
+          <!-- Mandatory Fixed Line -->
+          <div class="safety-call-box" role="region" aria-label="Important phone safety rule">
+            <span class="safety-icon-well" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <p class="safety-call-text">
+              Call the number on the back of your card. Never use a number from a message.
+            </p>
+          </div>
+
+          <div class="act-layout">
+            <!-- Golden Hour Timer -->
+            <div class="timer-card">
+              <p class="timer-label">Golden Hour Timer</p>
+              <p id="timerClock" class="timer-clock">60:00</p>
+              <p id="timerStepsProgress" class="timer-progress-text">0 of 5 steps done</p>
+              <div class="timer-progress-track" aria-hidden="true">
+                <div id="timerProgressFill" class="timer-progress-fill"></div>
+              </div>
+              <div class="timer-controls">
+                <button type="button" id="timerToggleBtn" class="timer-btn timer-btn-primary">
+                  Start timer
+                </button>
+                <button type="button" id="timerResetBtn" class="timer-btn timer-btn-ghost">
+                  Reset 60:00
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Steps Checklist -->
+            <div class="card">
+              <div class="steps-header">
+                <h3 id="actPlanHeading" class="steps-title">General Scam Safety Plan</h3>
+                <div>
+                  <label for="actPlanSelect" class="sr-only">Change scam type plan</label>
+                  <select id="actPlanSelect" class="pbi-slicer-select">
+                    <option value="otp">Asked for OTP or password</option>
+                    <option value="move_money">Asked to move money</option>
+                    <option value="sent_money">Money already sent</option>
+                    <option value="link">Unknown link or attachment</option>
+                    <option value="prize">Prize or profit promise</option>
+                    <option value="general">General safety steps</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="actStepsList" class="steps-list step-list"></div>
+
+              <div class="btn-row">
+                <button type="button" id="goToReportBtn" class="btn-primary">
+                  Prepare my report
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ASK HELPER -->
+        <section id="panel-ask-helper" class="tab-panel narrow-focus" aria-labelledby="heading-ask-helper">
+          <h2 id="heading-ask-helper" class="page-heading">Ask ScamSOS Helper</h2>
+          <p class="page-lead">
+            Ask a plain question about a message, call, or link. Tap a suggested question or type your own below.
+          </p>
+
+          <!-- Reminder Banner -->
+          <div class="safety-call-box" role="note" aria-label="Privacy safety reminder">
+            <span class="safety-icon-well" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </span>
+            <p class="safety-call-text">
+              Reminder: never type passwords, OTPs or card numbers.
+            </p>
+          </div>
+
+          <!-- Three Suggested Questions Above Chat Window -->
+          <div class="checkbox-group-title" style="margin-top: 0">Suggested questions:</div>
+          <div class="suggested-questions" id="suggestedQuestionsWrap">
+            <button type="button" class="suggested-q-btn" data-question="How do I tell if a message from my bank is real?">
+              <span>1. How do I tell if a message from my bank is real?</span>
+              <svg class="suggested-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+            <button type="button" class="suggested-q-btn" data-question="I shared a one-time code or clicked a link. What should I do first?">
+              <span>2. I shared a one-time code or clicked a link. What should I do first?</span>
+              <svg class="suggested-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+            <button type="button" class="suggested-q-btn" data-question="Someone asked me to move money to a safe account. Is this a scam?">
+              <span>3. Someone asked me to move money to a safe account. Is this a scam?</span>
+              <svg class="suggested-q-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          </div>
+
+          <!-- Open in New Tab Link + Step 7 URL Configuration -->
+          <div class="helper-links-bar">
+            <a
+              id="openHelperNewTabLink"
+              href="#panel-ask-helper"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="helper-newtab-link"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              <span>Open the chat in a new tab</span>
+            </a>
+
+            <button type="button" id="toggleHelperEmbedBtn" class="link-toggle-btn">
+              Connect Step 7 ScamSOS Helper link
+            </button>
+          </div>
+
+          <div id="helperEmbedBar" class="card hidden" style="margin-bottom: 16px; padding: 16px">
+            <label for="helperEmbedUrlInput" class="pbi-slicer-label">
+              Paste your Step 7 ScamSOS Helper chat URL (or leave blank to use the built-in helper)
+            </label>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <input
+                id="helperEmbedUrlInput"
+                type="url"
+                class="text-input"
+                style="flex: 1 1 260px; min-height: 44px; padding: 8px 12px; font-size: 0.95rem"
+                placeholder="https://copilotstudio.microsoft.com/..."
+              />
+              <button type="button" id="applyHelperEmbedBtn" class="btn-secondary" style="min-height: 44px; padding: 8px 16px; font-size: 0.95rem">
+                Load chat
+              </button>
+              <button type="button" id="resetHelperBuiltInBtn" class="btn-secondary" style="min-height: 44px; padding: 8px 16px; font-size: 0.95rem">
+                Use built-in chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Embedded ScamSOS Helper Chat Window -->
+          <div class="helper-frame">
+            <div class="helper-chrome">
+              <h3 class="helper-chrome-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>ScamSOS Helper</span>
+              </h3>
+            </div>
+
+            <iframe
+              id="helperLiveIframe"
+              title="Embedded ScamSOS Helper Chat"
+              class="helper-iframe hidden"
+            ></iframe>
+
+            <div id="helperBuiltInWrap">
+              <div id="helperMessages" class="helper-messages" aria-live="polite"></div>
+              <form id="helperChatForm" class="helper-input-bar">
+                <label for="helperChatInput" class="sr-only">Ask ScamSOS Helper a question</label>
+                <input
+                  id="helperChatInput"
+                  type="text"
+                  class="helper-input"
+                  placeholder="Type your question here (no passwords or OTPs)..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="helper-send-btn">Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: REPORT -->
+        <section id="panel-report" class="tab-panel narrow-focus" aria-labelledby="heading-report">
+          <h2 id="heading-report" class="page-heading">Create your bank report</h2>
+          <p class="page-lead">
+            Fill in these short details so you can copy a clean summary or send it directly to your bank fraud team.
+          </p>
+
+          <div class="safety-call-box" role="note" aria-label="Privacy safety reminder">
+            <span class="safety-icon-well" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </span>
+            <p class="safety-call-text">
+              Never type passwords, OTPs or card numbers here.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="form-grid">
+              <div>
+                <label for="reportScamType" class="field-label">Scam type</label>
+                <select id="reportScamType" class="select-input">
+                  <option value="Phishing">Phishing</option>
+                  <option value="OTP theft">OTP theft</option>
+                  <option value="Fake investment">Fake investment</option>
+                  <option value="Impersonation">Impersonation</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Parcel">Parcel</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-grid-two">
+                <div>
+                  <label for="reportDateTime" class="field-label">Date and time</label>
+                  <input id="reportDateTime" type="datetime-local" class="text-input" />
+                </div>
+                <div>
+                  <label for="reportAmount" class="field-label">Amount</label>
+                  <input
+                    id="reportAmount"
+                    type="text"
+                    inputmode="decimal"
+                    class="text-input"
+                    placeholder="0.00 (enter 0 if nothing sent)"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="reportChannel" class="field-label">How they contacted you</label>
+                <select id="reportChannel" class="select-input">
+                  <option value="Phone call">Phone call</option>
+                  <option value="Text message (SMS)">Text message (SMS)</option>
+                  <option value="WhatsApp or chat app">WhatsApp or chat app</option>
+                  <option value="Email">Email</option>
+                  <option value="Social media">Social media</option>
+                  <option value="Website or pop-up">Website or pop-up</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="reportWhatYouDid" class="field-label">What you did</label>
+                <textarea
+                  id="reportWhatYouDid"
+                  class="text-area"
+                  placeholder="Example: I did not share my code, or I transferred $200 and then froze my card."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="createReportBtn" class="btn-primary">
+                Create my report
+              </button>
+            </div>
+
+            <!-- Generated Clean Summary -->
+            <div id="reportOutputBox" class="report-output hidden" aria-live="polite">
+              <div class="steps-header">
+                <h3 class="steps-title">Your clean report summary</h3>
+              </div>
+              <pre id="reportSummaryText" class="report-pre"></pre>
+              <div class="btn-row">
+                <button type="button" id="copyReportBtn" class="btn-secondary">
+                  Copy report text
+                </button>
+                <a
+                  id="sendMicrosoftFormLink"
+                  href="https://forms.office.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  Send to bank fraud team
+                </a>
+              </div>
+              <div id="copyFeedback" class="notice-box notice-success hidden" role="status"></div>
+            </div>
+
+            <!-- When report isn't created yet, still give visible Send to bank fraud team option -->
+            <div id="directFormRow" class="btn-row">
+              <a
+                id="sendMicrosoftFormLinkDirect"
+                href="https://forms.office.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                Send to bank fraud team
+              </a>
+            </div>
+
+            <!-- Editable Microsoft Form Link for Bank Setup -->
+            <div class="ms-form-config">
+              <button type="button" id="toggleFormUrlBtn" class="link-toggle-btn">
+                Set your Microsoft Form link
+              </button>
+              <div id="formUrlEditor" class="hidden" style="margin-top: 12px">
+                <label for="msFormUrlInput" class="pbi-slicer-label">
+                  Microsoft Form URL (opens when clicking Send to bank fraud team)
+                </label>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                  <input
+                    id="msFormUrlInput"
+                    type="url"
+                    class="text-input"
+                    style="flex: 1 1 260px"
+                    value="https://forms.office.com/"
+                    placeholder="https://forms.office.com/r/your-form-id"
+                  />
+                  <button type="button" id="saveFormUrlBtn" class="btn-secondary">
+                    Save link
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: FRAUD TEAM (POWER BI DASHBOARD) -->
+        <section id="panel-fraud-team" class="tab-panel" aria-labelledby="heading-fraud-team">
+          <div class="pbi-frame">
+            <!-- Power BI Top Bar -->
+            <div class="pbi-chrome">
+              <div class="pbi-brand-row">
+                <div class="pbi-logo-bars" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="pbi-title">Power BI Report</span>
+                <span aria-hidden="true">·</span>
+                <span style="font-size: 0.9rem; color: #fde047; font-weight: 700">Demo with sample data</span>
+              </div>
+              <button type="button" id="togglePbiEmbedBtn" class="timer-btn timer-btn-ghost" style="flex: 0 0 auto; min-height: 36px; padding: 4px 12px; font-size: 0.85rem">
+                Connect live Power BI link
+              </button>
+            </div>
+
+            <!-- Optional Live Power BI Embed URL Input -->
+            <div id="pbiEmbedBar" class="hidden" style="background: #ffffff; padding: 14px 20px; border-bottom: 1px solid #cbd5e1">
+              <label for="pbiEmbedUrlInput" class="pbi-slicer-label">
+                Paste a Power BI Publish-to-Web or Embed URL (leave blank to show the interactive Power BI report below)
+              </label>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                <input
+                  id="pbiEmbedUrlInput"
+                  type="url"
+                  class="text-input"
+                  style="flex: 1 1 280px; min-height: 44px; padding: 8px 12px; font-size: 0.95rem"
+                  placeholder="https://app.powerbi.com/view?r=..."
+                />
+                <button type="button" id="applyPbiEmbedBtn" class="btn-secondary" style="min-height: 44px; padding: 8px 16px; font-size: 0.95rem">
+                  Load Power BI
+                </button>
+                <button type="button" id="resetPbiDemoBtn" class="btn-secondary" style="min-height: 44px; padding: 8px 16px; font-size: 0.95rem">
+                  Show sample data
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Power BI Iframe Slot (when connected) -->
+            <iframe
+              id="pbiLiveIframe"
+              title="Embedded Power BI Fraud Team Dashboard"
+              class="pbi-iframe-box hidden"
+              allowfullscreen="true"
+            ></iframe>
+
+            <!-- Embedded Power BI Desktop Report View -->
+            <div id="pbiDemoBody">
+              <!-- Blue Header Banner -->
+              <div class="pbi-blue-banner">
+                <svg class="pbi-banner-map" viewBox="0 0 140 72" aria-hidden="true">
+                  <rect width="140" height="72" fill="#0b1628" />
+                  <path d="M12 22 L28 18 L34 29 L24 38 L15 32 Z M48 16 L76 14 L88 26 L75 36 L56 32 Z M92 22 L122 20 L128 38 L112 46 L94 35 Z M30 42 L44 42 L42 60 L30 56 Z M105 49 L124 49 L126 62 L107 60 Z" fill="#1e293b" stroke="#334155" stroke-width="0.8" />
+                  <path d="M26 26 Q60 6 105 28 M26 26 Q55 44 76 26 M76 26 Q98 18 116 32 M36 48 Q64 26 98 28" fill="none" stroke="#ef4444" stroke-width="1" opacity="0.8" />
+                  <circle cx="26" cy="26" r="2.5" fill="#38bdf8" />
+                  <circle cx="76" cy="26" r="2.5" fill="#ef4444" />
+                  <circle cx="105" cy="28" r="2.5" fill="#facc15" />
+                  <circle cx="116" cy="32" r="2" fill="#38bdf8" />
+                  <circle cx="36" cy="48" r="2" fill="#ef4444" />
+                </svg>
+                <h2 id="heading-fraud-team" class="pbi-banner-heading">Fraud Team Dashboard</h2>
+              </div>
+
+              <div class="pbi-body">
+                <!-- Demo Label + Slicers -->
+                <div class="pbi-top-band">
+                  <div class="pbi-demo-card">Demo with sample data</div>
+                  <div class="pbi-slicers-row">
+                    <div class="pbi-slicer-field">
+                      <label for="pbiTypeFilter" class="pbi-slicer-label">ScamType</label>
+                      <select id="pbiTypeFilter" class="pbi-slicer-select">
+                        <option value="All">All</option>
+                      </select>
+                    </div>
+                    <div class="pbi-slicer-field">
+                      <label for="pbiChannelFilter" class="pbi-slicer-label">Channel</label>
+                      <select id="pbiChannelFilter" class="pbi-slicer-select">
+                        <option value="All">All</option>
+                      </select>
+                    </div>
+                    <div class="pbi-slicer-field">
+                      <span class="pbi-slicer-label">Date</span>
+                      <div class="pbi-date-pair">
+                        <input id="pbiStartDate" type="date" class="pbi-date-input" value="2026-01-06" aria-label="Start date" />
+                        <input id="pbiEndDate" type="date" class="pbi-date-input" value="2026-12-01" aria-label="End date" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4 KPI Cards -->
+                <div class="pbi-kpi-grid">
+                  <div class="pbi-kpi-card">
+                    <p class="pbi-kpi-name">Total Reports</p>
+                    <p id="kpiTotal" class="pbi-kpi-value">157</p>
+                  </div>
+                  <div class="pbi-kpi-card">
+                    <p class="pbi-kpi-name">Total Loss</p>
+                    <p id="kpiAmount" class="pbi-kpi-value">3.05M</p>
+                  </div>
+                  <div class="pbi-kpi-card">
+                    <p class="pbi-kpi-name">Fast Reports %</p>
+                    <p id="kpiFastPct" class="pbi-kpi-value">15%</p>
+                  </div>
+                  <div class="pbi-kpi-card">
+                    <p class="pbi-kpi-name">Avg Minutes To Report</p>
+                    <p id="kpiAvgMinutes" class="pbi-kpi-value">3.96K</p>
+                  </div>
+                </div>
+
+                <!-- 4 Power BI Visuals (2x2 Grid) -->
+                <div class="pbi-charts-grid">
+                  <div class="pbi-chart-card">
+                    <h3 class="pbi-chart-title">Total loss by scam type</h3>
+                    <div id="chartLossByType"></div>
+                  </div>
+                  <div class="pbi-chart-card">
+                    <h3 class="pbi-chart-title">Reports by channel</h3>
+                    <div id="chartByChannel" class="donut-wrap"></div>
+                  </div>
+                  <div class="pbi-chart-card">
+                    <h3 class="pbi-chart-title">Reports per month</h3>
+                    <div id="chartPerMonth"></div>
+                  </div>
+                  <div class="pbi-chart-card">
+                    <h3 class="pbi-chart-title">Latest reports</h3>
+                    <div class="table-wrap">
+                      <table class="pbi-table">
+                        <thead>
+                          <tr>
+                            <th>Date</th>
+                            <th>ScamType</th>
+                            <th>Channel</th>
+                            <th class="num">Sum of AmountLost</th>
+                          </tr>
+                        </thead>
+                        <tbody id="pbiTableBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Downloadable Standalone HTML Bar -->
+        <footer class="download-footer" aria-label="Save offline copy">
+          <p class="download-footer-text">
+            Want to keep or share this tool? Download it as one standalone HTML file.
+          </p>
+          <button type="button" id="downloadHtmlBtn" class="download-html-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download index.html</span>
+          </button>
+          <p id="downloadStatusMsg" class="download-status hidden" role="status"></p>
+        </footer>
+      </main>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="mobile-bottom-nav" aria-label="Mobile sections">
+        <button type="button" class="mobile-tab-btn" data-tab="check" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>Check</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="act" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>Act</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="ask-helper" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Ask Helper</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="report" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Report</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="fraud-team" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Fraud Team</span>
+        </button>
+      </nav>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* Capture clean standalone HTML before any runtime DOM changes */
+        function capturePristineHtml() {
+          var clone = document.documentElement.cloneNode(true);
+          var injectedScripts = clone.querySelectorAll("script[src]");
+          injectedScripts.forEach(function (scriptEl) {
+            var src = scriptEl.getAttribute("src") || "";
+            if (src.indexOf("@vite") !== -1 || src.indexOf("react-refresh") !== -1) {
+              if (scriptEl.parentNode) {
+                scriptEl.parentNode.removeChild(scriptEl);
+              }
+            }
+          });
+          return "<!doctype html>\n" + clone.outerHTML;
+        }
+
+        var PRISTINE_HTML = capturePristineHtml();
+
+        /* -------------------------------------------------------
+         * Scoring List & Action Plans
+         * ----------------------------------------------------- */
+        var SIGNAL_SCORES = {
+          otp: 4,
+          pressure: 2,
+          move_money: 4,
+          link: 2,
+          prize: 3,
+          sent_money: 5
+        };
+
+        var KEYWORD_RULES = [
+          {
+            pattern: /\b(otp|one[- ]time|passcode|pin|password|6[- ]digit|verification code|security code)\b/i,
+            points: 3,
+            type: "otp",
+            reason: "Asking for a secret code or password is a classic way scammers take over accounts."
+          },
+          {
+            pattern: /\b(move money|safe account|transfer|wire|crypto|bitcoin|gift card|pay now)\b/i,
+            points: 3,
+            type: "move_money",
+            reason: "Real banks never tell you to move your money into another account to keep it safe."
+          },
+          {
+            pattern: /\b(urgent|immediately|right now|suspended|blocked|arrest|police|tax|fine|act fast)\b/i,
+            points: 2,
+            type: "general",
+            reason: "Creating panic and rushing you is a trick to stop you from checking if it is real."
+          },
+          {
+            pattern: /\b(link|http|www\.|click|attachment|pdf|apk|parcel|delivery|track)\b/i,
+            points: 2,
+            type: "link",
+            reason: "Unexpected links or files can steal your details or install harmful software."
+          },
+          {
+            pattern: /\b(prize|winner|won|lottery|bonus|profit|double|guaranteed return|investment)\b/i,
+            points: 3,
+            type: "prize",
+            reason: "Promises of easy prizes or guaranteed profits are almost always traps to take your money."
+          },
+          {
+            pattern: /\b(sent|paid|transferred|already gave|already clicked)\b/i,
+            points: 4,
+            type: "sent_money",
+            reason: "Money or details may already be at risk, so fast action with your bank is critical."
+          }
+        ];
+
+        var SCAM_PLANS = {
+          sent_money: {
+            heading: "Urgent Recovery Plan (Money Sent)",
+            reportLabel: "Impersonation",
+            steps: [
+              {
+                title: "Call your bank right away",
+                desc: "Call the number on the back of your bank card and ask to stop or recall the payment."
+              },
+              {
+                title: "Freeze your cards and online banking",
+                desc: "Use your official banking app or ask the bank agent to lock your card and account."
+              },
+              {
+                title: "Stop talking to the caller or sender",
+                desc: "Hang up, do not reply, and block the phone number or chat account."
+              },
+              {
+                title: "Save screenshots and receipts",
+                desc: "Keep payment receipts, phone numbers, and messages to share with your bank."
+              },
+              {
+                title: "Change your banking password",
+                desc: "Set a new, strong password you do not use anywhere else."
+              }
+            ]
+          },
+          otp: {
+            heading: "Account Lock Plan (OTP or Password)",
+            reportLabel: "OTP theft",
+            steps: [
+              {
+                title: "Never share any code or password",
+                desc: "If you have not shared it yet, stop replying and delete the message."
+              },
+              {
+                title: "Call your bank using the number on your card",
+                desc: "Ask them to check for logins or transactions you did not make."
+              },
+              {
+                title: "Change your password immediately",
+                desc: "If you typed your password or shared a code, change your bank and email passwords now."
+              },
+              {
+                title: "Check recent transactions",
+                desc: "Open your official bank app directly (never via a link) and look for unknown payments."
+              },
+              {
+                title: "Turn on app alerts",
+                desc: "Enable instant alerts in your banking app so you see every payment right away."
+              }
+            ]
+          },
+          move_money: {
+            heading: "Safe-Account Scam Plan (Move Money)",
+            reportLabel: "Impersonation",
+            steps: [
+              {
+                title: "Do not move any money",
+                desc: "No real bank, police officer, or government office will ever ask you to move money to a 'safe' account."
+              },
+              {
+                title: "Hang up or close the chat",
+                desc: "Even if the caller ID looks like your bank, end the call right now."
+              },
+              {
+                title: "Call the number on the back of your card",
+                desc: "Confirm with your real bank that your money is safe where it is."
+              },
+              {
+                title: "Block the caller or sender",
+                desc: "Block their phone number or message thread so they cannot pressure you again."
+              },
+              {
+                title: "Report the contact",
+                desc: "Use the Report tab next to send the details to your bank fraud team."
+              }
+            ]
+          },
+          link: {
+            heading: "Fake Link or Attachment Plan",
+            reportLabel: "Phishing",
+            steps: [
+              {
+                title: "Do not open the link or file",
+                desc: "Close the message without tapping any links or downloading attachments."
+              },
+              {
+                title: "If you clicked, do not enter any details",
+                desc: "Close the web page right away. If you typed card or login info, call your bank."
+              },
+              {
+                title: "Call the company directly",
+                desc: "Check deliveries or bills only by typing the company website yourself or calling the number on your card."
+              },
+              {
+                title: "Run a phone or computer check",
+                desc: "If you downloaded a file or app, turn off Wi-Fi/mobile data and ask your bank or a trusted tech helper to check your device."
+              },
+              {
+                title: "Delete and report the message",
+                desc: "Forward scam texts or prepare a bank report in the next tab."
+              }
+            ]
+          },
+          prize: {
+            heading: "Prize or Profit Scam Plan",
+            reportLabel: "Fake investment",
+            steps: [
+              {
+                title: "Do not pay any 'fee' or 'deposit'",
+                desc: "Real prizes never ask you to pay money first to unlock winnings or profits."
+              },
+              {
+                title: "Never share bank or ID documents",
+                desc: "Do not send photos of your ID, bank card, or personal details to claim a reward."
+              },
+              {
+                title: "Leave the group or block the sender",
+                desc: "Exit any investment chat group and block the person contacting you."
+              },
+              {
+                title: "Call your bank if you shared details",
+                desc: "Use the number on the back of your card to protect your account."
+              },
+              {
+                title: "Warn others and report it",
+                desc: "Create a report in the next tab so your bank can block the scammer's account."
+              }
+            ]
+          },
+          general: {
+            heading: "General Scam Safety Plan",
+            reportLabel: "Other",
+            steps: [
+              {
+                title: "Pause and do not reply",
+                desc: "Take a breath. Scammers rely on rushing you into quick decisions."
+              },
+              {
+                title: "Verify through a trusted number",
+                desc: "Call the number on the back of your bank card or check your official app."
+              },
+              {
+                title: "Keep codes, PINs, and passwords private",
+                desc: "Never read a one-time code to someone on the phone or in a chat."
+              },
+              {
+                title: "Save what happened",
+                desc: "Take a screenshot of the message or write down the phone number that contacted you."
+              },
+              {
+                title: "Send a report to your bank",
+                desc: "Use the Report tab to create a clean summary for the fraud team."
+              }
+            ]
+          }
+        };
+
+        /* -------------------------------------------------------
+         * Sample Data for Fraud Team Power BI Dashboard (157 records)
+         * ----------------------------------------------------- */
+        function buildSampleIncidents() {
+          var records = [
+            { date: "2026-12-01", type: "Phishing", channel: "Social Media", amount: 4000.0, minutes: 45, fast: true },
+            { date: "2026-11-30", type: "Impersonation", channel: "Email", amount: 20000.0, minutes: 320, fast: false },
+            { date: "2026-11-30", type: "Phishing", channel: "Email", amount: 76000.0, minutes: 55, fast: true },
+            { date: "2026-11-30", type: "Romance Scam", channel: "WhatsApp", amount: 11475.09, minutes: 4200, fast: false },
+            { date: "2026-11-29", type: "Fake investment", channel: "Email", amount: 5000.0, minutes: 40, fast: true },
+            { date: "2026-11-29", type: "Investment Scam", channel: "Website", amount: 60456.25, minutes: 5100, fast: false }
+          ];
+
+          // Remaining monthly targets (Jan..Nov 2026) so total = [12,20,9,20,8,12,13,12,12,14,24,1] = 157
+          var monthTargets = [
+            { month: "01", count: 12 },
+            { month: "02", count: 20 },
+            { month: "03", count: 9 },
+            { month: "04", count: 20 },
+            { month: "05", count: 8 },
+            { month: "06", count: 12 },
+            { month: "07", count: 13 },
+            { month: "08", count: 12 },
+            { month: "09", count: 12 },
+            { month: "10", count: 14 },
+            { month: "11", count: 19 }
+          ];
+
+          // Remaining budget by scam type to match screenshot totals (3.05M total)
+          var typeSpecs = [
+            { type: "Investment Scam", count: 31, totalLoss: 1510000 - 60456.25 },
+            { type: "Impersonation (Govt/Bank)", count: 26, totalLoss: 640000 },
+            { type: "Romance Scam", count: 23, totalLoss: 480000 - 11475.09 },
+            { type: "Phishing", count: 19, totalLoss: 160000 - 80000 },
+            { type: "Job Scam", count: 16, totalLoss: 120000 },
+            { type: "OTP theft", count: 13, totalLoss: 60000 },
+            { type: "Tech Support Scam", count: 8, totalLoss: 20000 },
+            { type: "Fake investment", count: 6, totalLoss: 20000 - 5000 },
+            { type: "Impersonation", count: 5, totalLoss: 20000 - 20000 },
+            { type: "E-Commerce Fraud", count: 4, totalLoss: 10000 }
+          ];
+
+          var channelPool = [
+            "WhatsApp", "WhatsApp", "WhatsApp", "WhatsApp", "WhatsApp",
+            "Social Media", "Social Media", "Social Media", "Social Media",
+            "Website", "Website", "Website",
+            "Phone Call", "Phone Call", "Phone Call",
+            "SMS", "SMS", "SMS",
+            "Email", "Email",
+            "Telegram", "Telegram",
+            "Messaging App",
+            "Dating App",
+            "Text message(SMS)",
+            "WhatsApp or chat app"
+          ];
+
+          // Build flat list of 151 remaining type/amount entries
+          var items = [];
+          typeSpecs.forEach(function (spec) {
+            var perItem = spec.count > 0 ? spec.totalLoss / spec.count : 0;
+            for (var i = 0; i < spec.count; i++) {
+              items.push({
+                type: spec.type,
+                amount: Math.round(perItem * 100) / 100
+              });
+            }
+          });
+
+          // Assign dates across Jan-Nov 2026, channels, and minutes (24 total fast reports -> 15%, avg 3.96K mins)
+          var idx = 0;
+          var fastNeeded = 21; // plus 3 in top 6 = 24 fast of 157 = 15%
+          var totalMinutesTarget = 157 * 3960 - (45 + 320 + 55 + 4200 + 40 + 5100);
+          var slowCount = 151 - fastNeeded;
+          var avgSlowMinutes = Math.round((totalMinutesTarget - fastNeeded * 35) / slowCount);
+
+          monthTargets.forEach(function (mt) {
+            for (var c = 0; c < mt.count; c++) {
+              var entry = items[idx] || { type: "Other", amount: 0 };
+              var dayNum = mt.month === "01" ? 6 + ((c * 2) % 22) : 1 + ((c * 2) % 27);
+              var dateStr = "2026-" + mt.month + "-" + String(dayNum).padStart(2, "0");
+              var isFast = idx < fastNeeded;
+              records.push({
+                date: dateStr,
+                type: entry.type,
+                channel: channelPool[idx % channelPool.length],
+                amount: entry.amount,
+                minutes: isFast ? 35 : avgSlowMinutes,
+                fast: isFast
+              });
+              idx += 1;
+            }
+          });
+
+          return records;
+        }
+
+        var SAMPLE_INCIDENTS = buildSampleIncidents();
+
+        /* -------------------------------------------------------
+         * Application State
+         * ----------------------------------------------------- */
+        var state = {
+          activeTab: "check",
+          detectedType: "general",
+          lastCheckRisk: null,
+          timerSeconds: 3600,
+          timerRunning: false,
+          timerIntervalId: null,
+          completedSteps: {},
+          msFormUrl: "https://forms.office.com/",
+          incidents: SAMPLE_INCIDENTS.slice()
+        };
+
+        /* -------------------------------------------------------
+         * DOM References
+         * ----------------------------------------------------- */
+        var allTabButtons = document.querySelectorAll("[data-tab]");
+        var tabPanels = {
+          check: document.getElementById("panel-check"),
+          act: document.getElementById("panel-act"),
+          "ask-helper": document.getElementById("panel-ask-helper"),
+          report: document.getElementById("panel-report"),
+          "fraud-team": document.getElementById("panel-fraud-team")
+        };
+
+        var startOverBtn = document.getElementById("startOverBtn");
+
+        // Check tab
+        var scamDescriptionEl = document.getElementById("scamDescription");
+        var checkSignalsWrap = document.getElementById("checkSignals");
+        var checkValidationMsg = document.getElementById("checkValidationMsg");
+        var checkNowBtn = document.getElementById("checkNowBtn");
+        var checkResultCard = document.getElementById("checkResultCard");
+        var resultIcon = document.getElementById("resultIcon");
+        var resultTitle = document.getElementById("resultTitle");
+        var resultReason = document.getElementById("resultReason");
+        var resultMeta = document.getElementById("resultMeta");
+        var goToActBtn = document.getElementById("goToActBtn");
+
+        // Act tab
+        var timerClock = document.getElementById("timerClock");
+        var timerStepsProgress = document.getElementById("timerStepsProgress");
+        var timerProgressFill = document.getElementById("timerProgressFill");
+        var timerToggleBtn = document.getElementById("timerToggleBtn");
+        var timerResetBtn = document.getElementById("timerResetBtn");
+        var actPlanHeading = document.getElementById("actPlanHeading");
+        var actPlanSelect = document.getElementById("actPlanSelect");
+        var actStepsList = document.getElementById("actStepsList");
+        var goToReportBtn = document.getElementById("goToReportBtn");
+
+        // Report tab
+        var reportScamType = document.getElementById("reportScamType");
+        var reportDateTime = document.getElementById("reportDateTime");
+        var reportAmount = document.getElementById("reportAmount");
+        var reportChannel = document.getElementById("reportChannel");
+        var reportWhatYouDid = document.getElementById("reportWhatYouDid");
+        var createReportBtn = document.getElementById("createReportBtn");
+        var reportOutputBox = document.getElementById("reportOutputBox");
+        var reportSummaryText = document.getElementById("reportSummaryText");
+        var copyReportBtn = document.getElementById("copyReportBtn");
+        var copyFeedback = document.getElementById("copyFeedback");
+        var sendMicrosoftFormLink = document.getElementById("sendMicrosoftFormLink");
+        var sendMicrosoftFormLinkDirect = document.getElementById("sendMicrosoftFormLinkDirect");
+        var directFormRow = document.getElementById("directFormRow");
+        var toggleFormUrlBtn = document.getElementById("toggleFormUrlBtn");
+        var formUrlEditor = document.getElementById("formUrlEditor");
+        var msFormUrlInput = document.getElementById("msFormUrlInput");
+        var saveFormUrlBtn = document.getElementById("saveFormUrlBtn");
+
+        // Fraud Team tab
+        var togglePbiEmbedBtn = document.getElementById("togglePbiEmbedBtn");
+        var pbiEmbedBar = document.getElementById("pbiEmbedBar");
+        var pbiEmbedUrlInput = document.getElementById("pbiEmbedUrlInput");
+        var applyPbiEmbedBtn = document.getElementById("applyPbiEmbedBtn");
+        var resetPbiDemoBtn = document.getElementById("resetPbiDemoBtn");
+        var pbiLiveIframe = document.getElementById("pbiLiveIframe");
+        var pbiDemoBody = document.getElementById("pbiDemoBody");
+        var pbiTypeFilter = document.getElementById("pbiTypeFilter");
+        var pbiChannelFilter = document.getElementById("pbiChannelFilter");
+        var pbiStartDate = document.getElementById("pbiStartDate");
+        var pbiEndDate = document.getElementById("pbiEndDate");
+        var kpiTotal = document.getElementById("kpiTotal");
+        var kpiAmount = document.getElementById("kpiAmount");
+        var kpiFastPct = document.getElementById("kpiFastPct");
+        var kpiAvgMinutes = document.getElementById("kpiAvgMinutes");
+        var chartLossByType = document.getElementById("chartLossByType");
+        var chartByChannel = document.getElementById("chartByChannel");
+        var chartPerMonth = document.getElementById("chartPerMonth");
+        var pbiTableBody = document.getElementById("pbiTableBody");
+
+        /* -------------------------------------------------------
+         * Helpers
+         * ----------------------------------------------------- */
+        function getCurrentLocalDateTimeValue() {
+          var now = new Date();
+          var year = now.getFullYear();
+          var month = String(now.getMonth() + 1).padStart(2, "0");
+          var day = String(now.getDate()).padStart(2, "0");
+          var hours = String(now.getHours()).padStart(2, "0");
+          var mins = String(now.getMinutes()).padStart(2, "0");
+          return year + "-" + month + "-" + day + "T" + hours + ":" + mins;
+        }
+
+        function formatClock(totalSeconds) {
+          var m = Math.floor(totalSeconds / 60);
+          var s = totalSeconds % 60;
+          return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        }
+
+        function copyTextToClipboard(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise(function (resolve, reject) {
+            try {
+              var temp = document.createElement("textarea");
+              temp.value = text;
+              temp.setAttribute("readonly", "");
+              temp.style.position = "fixed";
+              temp.style.opacity = "0";
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand("copy");
+              document.body.removeChild(temp);
+              resolve();
+            } catch (err) {
+              reject(err);
+            }
+          });
+        }
+
+        function switchTab(tabName) {
+          state.activeTab = tabName;
+          Object.keys(tabPanels).forEach(function (key) {
+            if (key === tabName) {
+              tabPanels[key].classList.add("active");
+            } else {
+              tabPanels[key].classList.remove("active");
+            }
+          });
+
+          allTabButtons.forEach(function (btn) {
+            var isSelected = btn.getAttribute("data-tab") === tabName;
+            btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+          });
+
+          if (tabName === "fraud-team") {
+            renderDashboard();
+          }
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* -------------------------------------------------------
+         * Tab 1: Check Logic
+         * ----------------------------------------------------- */
+        checkSignalsWrap.addEventListener("change", function (event) {
+          if (event.target && event.target.type === "checkbox") {
+            var row = event.target.closest(".check-row");
+            if (row) {
+              row.classList.toggle("checked", event.target.checked);
+            }
+          }
+        });
+
+        function runScamCheck() {
+          var text = scamDescriptionEl.value.trim();
+          var checkedInputs = Array.prototype.slice.call(
+            checkSignalsWrap.querySelectorAll('input[type="checkbox"]:checked')
+          );
+          var selectedSignals = checkedInputs.map(function (el) {
+            return el.value;
+          });
+
+          if (!text && selectedSignals.length === 0) {
+            checkValidationMsg.classList.remove("hidden");
+            checkResultCard.classList.add("hidden");
+            return;
+          }
+
+          checkValidationMsg.classList.add("hidden");
+
+          var totalPoints = 0;
+          var detectedType = "general";
+          var oneLineReason = "";
+
+          // Add points from checked boxes
+          selectedSignals.forEach(function (sig) {
+            totalPoints += SIGNAL_SCORES[sig] || 0;
+          });
+
+          // Pick primary scam type from highest-priority checkboxes
+          if (selectedSignals.indexOf("sent_money") !== -1) {
+            detectedType = "sent_money";
+            oneLineReason = "You already sent money, so every minute counts to help your bank stop the transfer.";
+          } else if (selectedSignals.indexOf("otp") !== -1) {
+            detectedType = "otp";
+            oneLineReason = "They asked for your secret code or password, which real banks never ask you to share.";
+          } else if (selectedSignals.indexOf("move_money") !== -1) {
+            detectedType = "move_money";
+            oneLineReason = "Asking you to move money to keep it safe is a common trick to steal your funds.";
+          } else if (selectedSignals.indexOf("prize") !== -1) {
+            detectedType = "prize";
+            oneLineReason = "Promising an easy prize or profit is a common way scammers trick people into paying.";
+          } else if (selectedSignals.indexOf("link") !== -1) {
+            detectedType = "link";
+            oneLineReason = "Unexpected links or attachments can lead to fake login pages or harmful downloads.";
+          } else if (selectedSignals.indexOf("pressure") !== -1) {
+            detectedType = "general";
+            oneLineReason = "Pressuring you to act fast is a warning sign meant to stop you from checking.";
+          }
+
+          // Check description keywords for additional points and reasoning
+          var matchedKeywords = [];
+          KEYWORD_RULES.forEach(function (rule) {
+            if (rule.pattern.test(text)) {
+              totalPoints += rule.points;
+              matchedKeywords.push(rule);
+            }
+          });
+
+          if (detectedType === "general" && matchedKeywords.length > 0) {
+            detectedType = matchedKeywords[0].type;
+          }
+          if (!oneLineReason && matchedKeywords.length > 0) {
+            oneLineReason = matchedKeywords[0].reason;
+          }
+
+          // Determine colour result: green, amber, red
+          var colorLevel = "green";
+          var titleText = "Green — Low risk, stay cautious";
+
+          if (
+            totalPoints >= 5 ||
+            selectedSignals.indexOf("sent_money") !== -1 ||
+            (selectedSignals.indexOf("otp") !== -1 && selectedSignals.indexOf("move_money") !== -1)
+          ) {
+            colorLevel = "red";
+            titleText = "Red — High risk, likely a scam";
+          } else if (totalPoints >= 2) {
+            colorLevel = "amber";
+            titleText = "Amber — Warning, possible scam";
+          }
+
+          if (!oneLineReason) {
+            oneLineReason =
+              colorLevel === "green"
+                ? "No strong scam signs were found, but never share codes or send money if you feel unsure."
+                : "Several warning signs matched your description, so pause and check directly with your bank.";
+          }
+
+          state.detectedType = detectedType;
+          state.lastCheckRisk = colorLevel;
+
+          // Update Result Card UI
+          checkResultCard.className = "result-card result-" + colorLevel;
+          resultTitle.textContent = titleText;
+          resultReason.textContent = oneLineReason;
+          resultMeta.textContent = "Score: " + totalPoints + " points · Plan ready: " + SCAM_PLANS[detectedType].heading;
+
+          if (colorLevel === "red") {
+            resultIcon.innerHTML =
+              '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>';
+            goToActBtn.textContent = "Go to Golden Hour Action Plan";
+          } else if (colorLevel === "amber") {
+            resultIcon.innerHTML =
+              '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>';
+            goToActBtn.textContent = "Go to Action Plan";
+          } else {
+            resultIcon.innerHTML =
+              '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path>';
+            goToActBtn.textContent = "See Safety Steps";
+          }
+
+          // Sync detected type into Act & Report tabs
+          setActivePlan(detectedType);
+          syncCheckToReport(text, selectedSignals, detectedType);
+
+          checkResultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function inferReportScamType(text, selectedSignals, detectedType) {
+          if (/\b(romance|dating|tinder|hinge|love|girlfriend|boyfriend|partner|lonely)\b/i.test(text)) {
+            return "Romance";
+          }
+          if (/\b(parcel|delivery|package|courier|dhl|fedex|ups|post office|postage|customs)\b/i.test(text)) {
+            return "Parcel";
+          }
+          if (selectedSignals.indexOf("otp") !== -1) return "OTP theft";
+          if (selectedSignals.indexOf("prize") !== -1) return "Fake investment";
+          if (selectedSignals.indexOf("move_money") !== -1) return "Impersonation";
+          if (selectedSignals.indexOf("link") !== -1) return "Phishing";
+          var plan = SCAM_PLANS[detectedType] || SCAM_PLANS.general;
+          return plan.reportLabel;
+        }
+
+        function syncCheckToReport(text, selectedSignals, detectedType) {
+          reportScamType.value = inferReportScamType(text, selectedSignals, detectedType);
+
+          if (!reportWhatYouDid.value.trim()) {
+            if (text) {
+              reportWhatYouDid.value = text;
+            } else if (selectedSignals.length > 0) {
+              var labels = [];
+              checkSignalsWrap.querySelectorAll('input[type="checkbox"]:checked').forEach(function (el) {
+                var span = el.parentElement.querySelector(".check-row-text");
+                if (span) labels.push(span.textContent);
+              });
+              reportWhatYouDid.value = labels.join("; ");
+            }
+          }
+
+          if (selectedSignals.indexOf("sent_money") === -1 && !reportAmount.value.trim()) {
+            reportAmount.value = "0";
+          }
+        }
+
+        checkNowBtn.addEventListener("click", runScamCheck);
+
+        goToActBtn.addEventListener("click", function () {
+          if (state.lastCheckRisk === "red" || state.lastCheckRisk === "amber") {
+            startTimer();
+          }
+          switchTab("act");
+        });
+
+        /* -------------------------------------------------------
+         * Tab 2: Act & Golden Hour Timer
+         * ----------------------------------------------------- */
+        function setActivePlan(planKey) {
+          var key = SCAM_PLANS[planKey] ? planKey : "general";
+          state.detectedType = key;
+          actPlanSelect.value = key;
+          state.completedSteps = {};
+          renderActSteps();
+        }
+
+        function renderActSteps() {
+          var plan = SCAM_PLANS[state.detectedType] || SCAM_PLANS.general;
+          actPlanHeading.textContent = plan.heading;
+          actStepsList.innerHTML = "";
+
+          plan.steps.forEach(function (step, index) {
+            var isDone = Boolean(state.completedSteps[index]);
+            var label = document.createElement("label");
+            label.className = "step-item" + (isDone ? " done" : "");
+
+            var checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = isDone;
+            checkbox.setAttribute("data-step-index", String(index));
+
+            var content = document.createElement("div");
+            content.className = "step-content";
+
+            var title = document.createElement("span");
+            title.className = "step-title";
+            title.textContent = index + 1 + ". " + step.title;
+
+            var desc = document.createElement("span");
+            desc.className = "step-desc";
+            desc.textContent = step.desc;
+
+            content.appendChild(title);
+            content.appendChild(desc);
+            label.appendChild(checkbox);
+            label.appendChild(content);
+            actStepsList.appendChild(label);
+          });
+
+          updateStepsProgress();
+        }
+
+        function updateStepsProgress() {
+          var plan = SCAM_PLANS[state.detectedType] || SCAM_PLANS.general;
+          var total = plan.steps.length;
+          var doneCount = Object.keys(state.completedSteps).filter(function (k) {
+            return state.completedSteps[k];
+          }).length;
+
+          timerStepsProgress.textContent = doneCount + " of " + total + " steps done";
+          var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+          timerProgressFill.style.width = pct + "%";
+        }
+
+        actStepsList.addEventListener("change", function (event) {
+          if (event.target && event.target.type === "checkbox") {
+            var idx = event.target.getAttribute("data-step-index");
+            state.completedSteps[idx] = event.target.checked;
+            var item = event.target.closest(".step-item");
+            if (item) {
+              item.classList.toggle("done", event.target.checked);
+            }
+            updateStepsProgress();
+          }
+        });
+
+        actPlanSelect.addEventListener("change", function () {
+          setActivePlan(actPlanSelect.value);
+          reportScamType.value = SCAM_PLANS[actPlanSelect.value].reportLabel;
+        });
+
+        function updateTimerDisplay() {
+          timerClock.textContent = formatClock(state.timerSeconds);
+          timerToggleBtn.textContent = state.timerRunning ? "Pause timer" : state.timerSeconds < 3600 ? "Resume timer" : "Start timer";
+        }
+
+        function startTimer() {
+          if (state.timerRunning) return;
+          if (state.timerSeconds <= 0) {
+            state.timerSeconds = 3600;
+          }
+          state.timerRunning = true;
+          updateTimerDisplay();
+          state.timerIntervalId = window.setInterval(function () {
+            if (state.timerSeconds > 0) {
+              state.timerSeconds -= 1;
+              updateTimerDisplay();
+            } else {
+              stopTimer();
+            }
+          }, 1000);
+        }
+
+        function stopTimer() {
+          state.timerRunning = false;
+          if (state.timerIntervalId !== null) {
+            clearInterval(state.timerIntervalId);
+            state.timerIntervalId = null;
+          }
+          updateTimerDisplay();
+        }
+
+        function resetTimer() {
+          stopTimer();
+          state.timerSeconds = 3600;
+          updateTimerDisplay();
+        }
+
+        timerToggleBtn.addEventListener("click", function () {
+          if (state.timerRunning) {
+            stopTimer();
+          } else {
+            startTimer();
+          }
+        });
+
+        timerResetBtn.addEventListener("click", resetTimer);
+
+        goToReportBtn.addEventListener("click", function () {
+          switchTab("report");
+        });
+
+        /* -------------------------------------------------------
+         * Tab 3: Report Builder & Microsoft Form Link
+         * ----------------------------------------------------- */
+        function buildReportText() {
+          var scamType = reportScamType.value || "Not selected";
+          var dtRaw = reportDateTime.value;
+          var dtFormatted = dtRaw ? dtRaw.replace("T", " ") : "Not specified";
+          var amount = reportAmount.value.trim() || "0";
+          var channel = reportChannel.value || "Not specified";
+          var whatIDid = reportWhatYouDid.value.trim() || "No extra details entered";
+
+          return [
+            "SCAM & FRAUD REPORT SUMMARY",
+            "----------------------------------------",
+            "Scam type: " + scamType,
+            "Date and time: " + dtFormatted,
+            "Amount: " + amount,
+            "How they contacted me: " + channel,
+            "What I did: " + whatIDid,
+            "----------------------------------------"
+          ].join("\n");
+        }
+
+        function parseAmountNumber(str) {
+          var cleaned = String(str || "").replace(/[^0-9.]/g, "");
+          var num = parseFloat(cleaned);
+          return isNaN(num) ? 0 : num;
+        }
+
+        createReportBtn.addEventListener("click", function () {
+          var summary = buildReportText();
+          reportSummaryText.textContent = summary;
+          reportOutputBox.classList.remove("hidden");
+          directFormRow.classList.add("hidden");
+          copyFeedback.classList.add("hidden");
+
+          // Add this report to the Fraud Team sample table for immediate demo continuity
+          var amtNum = parseAmountNumber(reportAmount.value);
+          var reportDateStr = (reportDateTime.value || "").slice(0, 10) || "2026-12-01";
+          var channelMap = {
+            "Phone call": "Phone Call",
+            "Text message (SMS)": "SMS",
+            "WhatsApp or chat app": "WhatsApp",
+            "Email": "Email",
+            "Social media": "Social Media",
+            "Website or pop-up": "Website",
+            "Other": "Messaging App"
+          };
+
+          var newRecord = {
+            isUserCreated: true,
+            date: reportDateStr,
+            type: reportScamType.value,
+            channel: channelMap[reportChannel.value] || reportChannel.value,
+            amount: amtNum,
+            minutes: 30,
+            fast: true
+          };
+
+          var existingIdx = -1;
+          for (var i = 0; i < state.incidents.length; i++) {
+            if (state.incidents[i].isUserCreated) {
+              existingIdx = i;
+              break;
+            }
+          }
+
+          if (existingIdx !== -1) {
+            state.incidents[existingIdx] = newRecord;
+          } else {
+            state.incidents.unshift(newRecord);
+          }
+
+          if (reportDateStr > pbiEndDate.value) {
+            pbiEndDate.value = reportDateStr;
+          }
+          populateDashboardSlicers();
+        });
+
+        copyReportBtn.addEventListener("click", function () {
+          var text = reportSummaryText.textContent || buildReportText();
+          copyTextToClipboard(text).then(function () {
+            copyFeedback.textContent = "Report copied to your clipboard. You can paste it anywhere.";
+            copyFeedback.classList.remove("hidden");
+          });
+        });
+
+        function handleOpenMicrosoftForm() {
+          var summary = buildReportText();
+          reportSummaryText.textContent = summary;
+          reportOutputBox.classList.remove("hidden");
+          directFormRow.classList.add("hidden");
+          copyTextToClipboard(summary).then(function () {
+            copyFeedback.textContent =
+              "Your report summary was copied. Paste it into the Microsoft Form that just opened.";
+            copyFeedback.classList.remove("hidden");
+          });
+        }
+
+        sendMicrosoftFormLink.addEventListener("click", handleOpenMicrosoftForm);
+        sendMicrosoftFormLinkDirect.addEventListener("click", handleOpenMicrosoftForm);
+
+        toggleFormUrlBtn.addEventListener("click", function () {
+          formUrlEditor.classList.toggle("hidden");
+        });
+
+        saveFormUrlBtn.addEventListener("click", function () {
+          var rawUrl = msFormUrlInput.value.trim();
+          if (/^https?:\/\//i.test(rawUrl)) {
+            state.msFormUrl = rawUrl;
+            sendMicrosoftFormLink.href = rawUrl;
+            sendMicrosoftFormLinkDirect.href = rawUrl;
+            formUrlEditor.classList.add("hidden");
+          }
+        });
+
+        /* -------------------------------------------------------
+         * Tab 5: Fraud Team Power BI Dashboard
+         * ----------------------------------------------------- */
+        var PBI_COLORS = [
+          "#118DFF", "#12239E", "#E66C37", "#6B007B", "#E044A7",
+          "#744EC2", "#D9B300", "#D64550", "#197278", "#1AAB40", "#00B8AA"
+        ];
+
+        function populateDashboardSlicers() {
+          var prevType = pbiTypeFilter.value || "All";
+          var prevChan = pbiChannelFilter.value || "All";
+          var typeSet = {};
+          var chanSet = {};
+
+          state.incidents.forEach(function (row) {
+            typeSet[row.type] = true;
+            chanSet[row.channel] = true;
+          });
+
+          pbiTypeFilter.innerHTML = '<option value="All">All</option>';
+          Object.keys(typeSet).sort().forEach(function (t) {
+            var opt = document.createElement("option");
+            opt.value = t;
+            opt.textContent = t;
+            pbiTypeFilter.appendChild(opt);
+          });
+          pbiTypeFilter.value = typeSet[prevType] ? prevType : "All";
+
+          pbiChannelFilter.innerHTML = '<option value="All">All</option>';
+          Object.keys(chanSet).sort().forEach(function (c) {
+            var opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            pbiChannelFilter.appendChild(opt);
+          });
+          pbiChannelFilter.value = chanSet[prevChan] ? prevChan : "All";
+        }
+
+        function formatCompactNumber(val) {
+          if (val >= 1000000) return (val / 1000000).toFixed(2) + "M";
+          if (val >= 1000) return (val / 1000).toFixed(2) + "K";
+          return String(Math.round(val));
+        }
+
+        function formatBarLoss(val) {
+          if (val >= 1000000) return (val / 1000000).toFixed(2) + "M";
+          if (val >= 10000) return (val / 1000000).toFixed(2) + "M";
+          return "$" + Math.round(val).toLocaleString("en-US");
+        }
+
+        function formatLongDate(isoStr) {
+          var parts = String(isoStr || "").split("-");
+          if (parts.length !== 3) return isoStr;
+          var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return dt.toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "2-digit"
+          });
+        }
+
+        function renderDashboard() {
+          var typeFilter = pbiTypeFilter.value || "All";
+          var chanFilter = pbiChannelFilter.value || "All";
+          var startDate = pbiStartDate.value || "2026-01-01";
+          var endDate = pbiEndDate.value || "2026-12-31";
+
+          var filtered = state.incidents.filter(function (row) {
+            if (typeFilter !== "All" && row.type !== typeFilter) return false;
+            if (chanFilter !== "All" && row.channel !== chanFilter) return false;
+            if (startDate && row.date < startDate) return false;
+            if (endDate && row.date > endDate) return false;
+            return true;
+          });
+
+          var total = filtered.length;
+          var totalLoss = 0;
+          var fastCount = 0;
+          var totalMinutes = 0;
+
+          var lossByType = {};
+          var countByChannel = {};
+          var countByMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+          filtered.forEach(function (row) {
+            totalLoss += row.amount;
+            if (row.fast) fastCount += 1;
+            totalMinutes += row.minutes;
+            lossByType[row.type] = (lossByType[row.type] || 0) + row.amount;
+            countByChannel[row.channel] = (countByChannel[row.channel] || 0) + 1;
+            var mIdx = parseInt(String(row.date).slice(5, 7), 10) - 1;
+            if (mIdx >= 0 && mIdx < 12) {
+              countByMonth[mIdx] += 1;
+            }
+          });
+
+          var fastPct = total > 0 ? Math.round((fastCount / total) * 100) : 0;
+          var avgMinutes = total > 0 ? totalMinutes / total : 0;
+
+          kpiTotal.textContent = String(total);
+          kpiAmount.textContent = formatCompactNumber(totalLoss);
+          kpiFastPct.textContent = fastPct + "%";
+          kpiAvgMinutes.textContent = formatCompactNumber(avgMinutes);
+
+          renderLossBarChart(lossByType);
+          renderChannelDonut(countByChannel, total);
+          renderMonthlyLineChart(countByMonth);
+          renderLatestTable(filtered);
+        }
+
+        function renderLossBarChart(lossByType) {
+          chartLossByType.innerHTML = "";
+          var entries = Object.keys(lossByType).map(function (k) {
+            return { label: k, value: lossByType[k] };
+          });
+          entries.sort(function (a, b) {
+            return b.value - a.value;
+          });
+          entries = entries.slice(0, 10);
+
+          if (entries.length === 0) {
+            chartLossByType.innerHTML = '<p style="margin:0;color:#475569">No matching data.</p>';
+            return;
+          }
+
+          var maxVal = entries[0].value || 1;
+          var axisMax = maxVal >= 1000000 ? 1510000 : maxVal;
+
+          entries.forEach(function (item) {
+            var row = document.createElement("div");
+            row.className = "bar-row";
+
+            var lbl = document.createElement("div");
+            lbl.className = "bar-label";
+            lbl.title = item.label;
+            lbl.textContent = item.label;
+
+            var track = document.createElement("div");
+            track.className = "bar-track";
+
+            var fill = document.createElement("div");
+            fill.className = "bar-fill";
+            fill.style.width = Math.min(100, Math.max(2, Math.round((item.value / axisMax) * 100))) + "%";
+            track.appendChild(fill);
+
+            var val = document.createElement("div");
+            val.className = "bar-val";
+            val.textContent = formatBarLoss(item.value);
+
+            row.appendChild(lbl);
+            row.appendChild(track);
+            row.appendChild(val);
+            chartLossByType.appendChild(row);
+          });
+
+          var axis = document.createElement("div");
+          axis.className = "bar-axis";
+          axis.innerHTML =
+            '<div></div><div class="bar-axis-ticks"><span>0.0M</span><span>0.5M</span><span>1.0M</span><span>1.5M</span></div><div></div>';
+          chartLossByType.appendChild(axis);
+        }
+
+        function renderChannelDonut(countByChannel, total) {
+          chartByChannel.innerHTML = "";
+          var entries = Object.keys(countByChannel).map(function (k) {
+            return { label: k, value: countByChannel[k] };
+          });
+          entries.sort(function (a, b) {
+            return b.value - a.value;
+          });
+
+          if (total === 0 || entries.length === 0) {
+            chartByChannel.innerHTML = '<p style="margin:0;color:#475569">No matching data.</p>';
+            return;
+          }
+
+          var svgNS = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("viewBox", "0 0 200 200");
+          svg.setAttribute("class", "donut-svg");
+          svg.setAttribute("aria-label", "Reports by channel donut chart");
+
+          var cx = 100;
+          var cy = 100;
+          var r = 74;
+          var circumference = 2 * Math.PI * r;
+          var offset = 0;
+
+          entries.forEach(function (item, idx) {
+            var frac = item.value / total;
+            var segLen = frac * circumference;
+            var circle = document.createElementNS(svgNS, "circle");
+            circle.setAttribute("cx", String(cx));
+            circle.setAttribute("cy", String(cy));
+            circle.setAttribute("r", String(r));
+            circle.setAttribute("fill", "transparent");
+            circle.setAttribute("stroke", PBI_COLORS[idx % PBI_COLORS.length]);
+            circle.setAttribute("stroke-width", "32");
+            circle.setAttribute("stroke-dasharray", Math.max(0, segLen - 1.5) + " " + circumference);
+            circle.setAttribute("stroke-dashoffset", String(-offset));
+            circle.setAttribute("transform", "rotate(-90 100 100)");
+            var title = document.createElementNS(svgNS, "title");
+            title.textContent = item.label + ": " + item.value;
+            circle.appendChild(title);
+            svg.appendChild(circle);
+            offset += segLen;
+          });
+
+          var centerText = document.createElementNS(svgNS, "text");
+          centerText.setAttribute("x", "100");
+          centerText.setAttribute("y", "108");
+          centerText.setAttribute("text-anchor", "middle");
+          centerText.setAttribute("font-family", "Plus Jakarta Sans, sans-serif");
+          centerText.setAttribute("font-size", "24");
+          centerText.setAttribute("font-weight", "700");
+          centerText.setAttribute("fill", "#0f172a");
+          centerText.textContent = String(total);
+          svg.appendChild(centerText);
+
+          var legend = document.createElement("div");
+          legend.className = "donut-legend";
+          entries.forEach(function (item, idx) {
+            var row = document.createElement("div");
+            row.className = "legend-item";
+
+            var dot = document.createElement("span");
+            dot.className = "legend-dot";
+            dot.style.backgroundColor = PBI_COLORS[idx % PBI_COLORS.length];
+
+            var name = document.createElement("span");
+            name.textContent = item.label;
+
+            var cnt = document.createElement("span");
+            cnt.className = "legend-count";
+            cnt.textContent = String(item.value);
+
+            row.appendChild(dot);
+            row.appendChild(name);
+            row.appendChild(cnt);
+            legend.appendChild(row);
+          });
+
+          chartByChannel.appendChild(svg);
+          chartByChannel.appendChild(legend);
+        }
+
+        function renderMonthlyLineChart(monthCounts) {
+          chartPerMonth.innerHTML = "";
+          var months = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+          ];
+          var maxVal = Math.max.apply(null, monthCounts.concat([20]));
+          var svgNS = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("viewBox", "0 0 620 220");
+          svg.setAttribute("class", "line-chart-svg");
+          svg.setAttribute("aria-label", "Reports per month line chart");
+
+          var padL = 36;
+          var padR = 18;
+          var padT = 18;
+          var padB = 34;
+          var plotW = 620 - padL - padR;
+          var plotH = 220 - padT - padB;
+
+          [0, 10, 20].forEach(function (tick) {
+            var y = padT + plotH - (tick / maxVal) * plotH;
+            var line = document.createElementNS(svgNS, "line");
+            line.setAttribute("x1", String(padL));
+            line.setAttribute("x2", String(620 - padR));
+            line.setAttribute("y1", String(y));
+            line.setAttribute("y2", String(y));
+            line.setAttribute("stroke", "#e2e8f0");
+            line.setAttribute("stroke-dasharray", "3 3");
+            svg.appendChild(line);
+
+            var lbl = document.createElementNS(svgNS, "text");
+            lbl.setAttribute("x", String(padL - 8));
+            lbl.setAttribute("y", String(y + 4));
+            lbl.setAttribute("text-anchor", "end");
+            lbl.setAttribute("font-size", "11");
+            lbl.setAttribute("fill", "#64748b");
+            lbl.textContent = String(tick);
+            svg.appendChild(lbl);
+          });
+
+          var pts = monthCounts.map(function (cnt, i) {
+            var x = padL + (i / 11) * plotW;
+            var y = padT + plotH - (cnt / maxVal) * plotH;
+            return { x: x, y: y, cnt: cnt, month: months[i] };
+          });
+
+          var polyline = document.createElementNS(svgNS, "polyline");
+          polyline.setAttribute("fill", "none");
+          polyline.setAttribute("stroke", "#118DFF");
+          polyline.setAttribute("stroke-width", "3");
+          polyline.setAttribute("points", pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" "));
+          svg.appendChild(polyline);
+
+          pts.forEach(function (p) {
+            var c = document.createElementNS(svgNS, "circle");
+            c.setAttribute("cx", p.x.toFixed(1));
+            c.setAttribute("cy", p.y.toFixed(1));
+            c.setAttribute("r", "4.5");
+            c.setAttribute("fill", "#118DFF");
+            var title = document.createElementNS(svgNS, "title");
+            title.textContent = p.month + ": " + p.cnt + " reports";
+            c.appendChild(title);
+            svg.appendChild(c);
+
+            var xLbl = document.createElementNS(svgNS, "text");
+            xLbl.setAttribute("x", p.x.toFixed(1));
+            xLbl.setAttribute("y", String(220 - 10));
+            xLbl.setAttribute("text-anchor", "middle");
+            xLbl.setAttribute("font-size", "10");
+            xLbl.setAttribute("fill", "#64748b");
+            xLbl.textContent = p.month;
+            svg.appendChild(xLbl);
+          });
+
+          chartPerMonth.appendChild(svg);
+        }
+
+        function renderLatestTable(rows) {
+          pbiTableBody.innerHTML = "";
+          var sorted = rows.slice().sort(function (a, b) {
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return b.amount - a.amount;
+          });
+
+          var topRows = sorted.slice(0, 25);
+          if (topRows.length === 0) {
+            var tr = document.createElement("tr");
+            var td = document.createElement("td");
+            td.colSpan = 4;
+            td.textContent = "No reports match the selected filters.";
+            tr.appendChild(td);
+            pbiTableBody.appendChild(tr);
+            return;
+          }
+
+          topRows.forEach(function (row) {
+            var tr = document.createElement("tr");
+
+            var tdDate = document.createElement("td");
+            tdDate.textContent = formatLongDate(row.date);
+
+            var tdType = document.createElement("td");
+            tdType.textContent = row.type;
+
+            var tdChannel = document.createElement("td");
+            tdChannel.textContent = row.channel;
+
+            var tdAmount = document.createElement("td");
+            tdAmount.className = "num";
+            tdAmount.textContent = row.amount.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            });
+
+            tr.appendChild(tdDate);
+            tr.appendChild(tdType);
+            tr.appendChild(tdChannel);
+            tr.appendChild(tdAmount);
+            pbiTableBody.appendChild(tr);
+          });
+        }
+
+        pbiTypeFilter.addEventListener("change", renderDashboard);
+        pbiChannelFilter.addEventListener("change", renderDashboard);
+        pbiStartDate.addEventListener("change", renderDashboard);
+        pbiEndDate.addEventListener("change", renderDashboard);
+
+        togglePbiEmbedBtn.addEventListener("click", function () {
+          pbiEmbedBar.classList.toggle("hidden");
+        });
+
+        applyPbiEmbedBtn.addEventListener("click", function () {
+          var url = pbiEmbedUrlInput.value.trim();
+          if (/^https:\/\//i.test(url)) {
+            pbiLiveIframe.src = url;
+            pbiLiveIframe.classList.remove("hidden");
+            pbiDemoBody.classList.add("hidden");
+          }
+        });
+
+        resetPbiDemoBtn.addEventListener("click", function () {
+          pbiLiveIframe.src = "";
+          pbiLiveIframe.classList.add("hidden");
+          pbiDemoBody.classList.remove("hidden");
+        });
+
+        /* -------------------------------------------------------
+         * Navigation & Start Over
+         * ----------------------------------------------------- */
+        allTabButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var targetTab = btn.getAttribute("data-tab");
+            if (targetTab) {
+              switchTab(targetTab);
+            }
+          });
+        });
+
+        function handleStartOver() {
+          // Reset Check tab
+          scamDescriptionEl.value = "";
+          checkSignalsWrap.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+            cb.checked = false;
+            var row = cb.closest(".check-row");
+            if (row) row.classList.remove("checked");
+          });
+          checkValidationMsg.classList.add("hidden");
+          checkResultCard.classList.add("hidden");
+
+          // Reset Act tab
+          state.lastCheckRisk = null;
+          resetTimer();
+          setActivePlan("general");
+
+          // Reset Report tab
+          reportScamType.selectedIndex = 0;
+          reportDateTime.value = getCurrentLocalDateTimeValue();
+          reportAmount.value = "";
+          reportChannel.selectedIndex = 0;
+          reportWhatYouDid.value = "";
+          reportSummaryText.textContent = "";
+          reportOutputBox.classList.add("hidden");
+          directFormRow.classList.remove("hidden");
+          copyFeedback.classList.add("hidden");
+
+          // Reset Ask Helper chat
+          initHelperChat();
+
+          // Return to Check tab and focus text box
+          switchTab("check");
+          scamDescriptionEl.focus();
+        }
+
+        startOverBtn.addEventListener("click", handleStartOver);
+
+        /* -------------------------------------------------------
+         * Tab 3: Ask Helper (ScamSOS Helper Chat & Embed)
+         * ----------------------------------------------------- */
+        var helperMessagesEl = document.getElementById("helperMessages");
+        var helperChatForm = document.getElementById("helperChatForm");
+        var helperChatInput = document.getElementById("helperChatInput");
+        var suggestedQuestionsWrap = document.getElementById("suggestedQuestionsWrap");
+        var openHelperNewTabLink = document.getElementById("openHelperNewTabLink");
+        var toggleHelperEmbedBtn = document.getElementById("toggleHelperEmbedBtn");
+        var helperEmbedBar = document.getElementById("helperEmbedBar");
+        var helperEmbedUrlInput = document.getElementById("helperEmbedUrlInput");
+        var applyHelperEmbedBtn = document.getElementById("applyHelperEmbedBtn");
+        var resetHelperBuiltInBtn = document.getElementById("resetHelperBuiltInBtn");
+        var helperLiveIframe = document.getElementById("helperLiveIframe");
+        var helperBuiltInWrap = document.getElementById("helperBuiltInWrap");
+        var helperStandaloneBlobUrl = null;
+
+        function appendChatMessage(sender, text) {
+          var div = document.createElement("div");
+          div.className = "chat-msg " + (sender === "user" ? "user" : "bot");
+
+          var label = document.createElement("span");
+          label.className = "chat-sender";
+          label.textContent = sender === "user" ? "You" : "ScamSOS Helper";
+
+          var body = document.createElement("span");
+          body.textContent = text;
+
+          div.appendChild(label);
+          div.appendChild(body);
+          helperMessagesEl.appendChild(div);
+          helperMessagesEl.scrollTop = helperMessagesEl.scrollHeight;
+        }
+
+        function getScamSosReply(question) {
+          var q = String(question || "").toLowerCase();
+          if (/\b(otp|code|password|pin|passcode)\b/.test(q)) {
+            return "Never share a one-time code (OTP), PIN, or password with anyone—even if they claim to be your bank. If you already shared a code, call the number on the back of your card right away and change your password.";
+          }
+          if (/\b(safe account|move money|transfer|impersonat|police|tax)\b/.test(q)) {
+            return "Yes, asking you to move money to a 'safe account' is always a scam. Real banks and police never ask you to transfer money for safety. Hang up and call the number on the back of your card.";
+          }
+          if (/\b(real|genuine|legit|bank|message|text|sms|email)\b/.test(q)) {
+            return "Never trust caller ID, links, or phone numbers inside a message. Close the message, open your official banking app yourself, or call the phone number printed on the back of your bank card.";
+          }
+          if (/\b(link|click|phish|attachment|download)\b/.test(q)) {
+            return "If you clicked an unknown link, close the page without typing any details. If you entered card or login info, call the number on the back of your card immediately to lock your card and reset your password.";
+          }
+          if (/\b(parcel|delivery|package|post|courier)\b/.test(q)) {
+            return "Fake delivery texts ask for a small fee or link click to steal card details. Check tracking only by typing the delivery company website yourself.";
+          }
+          if (/\b(invest|crypto|bitcoin|profit|prize|won|romance|dating)\b/.test(q)) {
+            return "Be very careful with guaranteed profits, prize claims, or online contacts asking for money or gift cards. Never pay an upfront fee, and speak to your bank if you already sent funds.";
+          }
+          if (/\b(sent|paid|lost|money|card)\b/.test(q)) {
+            return "Use the Act tab right now to start the 60-minute Golden Hour Timer and call the number on the back of your bank card immediately so they can try to stop or recall the payment.";
+          }
+          return "Take a moment before replying or clicking anything. Call the number on the back of your card to check with your bank directly, or use the Check tab to test the warning signs.";
+        }
+
+        function askHelperQuestion(text) {
+          var clean = String(text || "").trim();
+          if (!clean) return;
+          if (!helperLiveIframe.classList.contains("hidden")) {
+            copyTextToClipboard(clean);
+            return;
+          }
+          appendChatMessage("user", clean);
+          var reply = getScamSosReply(clean);
+          window.setTimeout(function () {
+            appendChatMessage("bot", reply);
+          }, 120);
+        }
+
+        function initHelperChat() {
+          helperMessagesEl.innerHTML = "";
+          appendChatMessage(
+            "bot",
+            "Hi, I am ScamSOS Helper. Ask me a question or tap one of the three questions above. Never type passwords, OTPs, or card numbers here."
+          );
+        }
+
+        function buildStandaloneHelperBlob() {
+          if (helperStandaloneBlobUrl) {
+            URL.revokeObjectURL(helperStandaloneBlobUrl);
+          }
+          var standaloneDoc =
+            '<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>ScamSOS Helper</title>' +
+            '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#0f172a;margin:0;padding:24px 16px;line-height:1.55}main{max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3ec;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -14px rgba(15,23,42,0.12)}header{background:linear-gradient(135deg,#0b192c 0%,#0b3b66 100%);color:#fff;padding:16px 20px;font-weight:700;font-size:1.1rem}.warn{background:#fef2f2;color:#991b1b;border-bottom:1.5px solid #fca5a5;padding:12px 20px;font-weight:700}#msgs{height:380px;overflow-y:auto;padding:18px;background:#f8fafc;display:flex;flex-direction:column;gap:12px}.m{max-width:85%;padding:12px 16px;border-radius:12px}.b{align-self:flex-start;background:#fff;border:1px solid #dce3ec;box-shadow:0 1px 2px rgba(15,23,42,0.05)}.u{align-self:flex-end;background:#0b3b66;color:#fff}form{display:flex;gap:10px;padding:14px 16px;border-top:1px solid #dce3ec;background:#fff}input{flex:1;min-height:48px;padding:10px 14px;border:1.5px solid #94a3b8;border-radius:9px;font-size:1rem}input:focus{outline:none;border-color:#0b3b66;box-shadow:0 0 0 3px rgba(11,59,102,0.14)}button{min-height:48px;padding:10px 22px;background:#0b3b66;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:1rem;cursor:pointer}</style></head><body>' +
+            '<main><header>ScamSOS Helper</header><div class="warn">Reminder: never type passwords, OTPs or card numbers.</div><div id="msgs"><div class="m b"><strong>ScamSOS Helper:</strong> Ask me any question about a suspicious message, call, or link. Call the number on the back of your card if you are unsure.</div></div><form id="f"><input id="q" placeholder="Type your question..." autocomplete="off"/><button type="submit">Send</button></form></main>' +
+            '<script>var f=document.getElementById("f"),q=document.getElementById("q"),msgs=document.getElementById("msgs");function add(c,w,t){var d=document.createElement("div");d.className="m "+c;var s=document.createElement("strong");s.textContent=w+": ";d.appendChild(s);d.appendChild(document.createTextNode(t));msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}function ans(x){x=x.toLowerCase();if(/otp|code|password|pin/.test(x))return"Never share a one-time code or password. If you did, call the number on the back of your card immediately.";if(/safe account|move money|transfer/.test(x))return"Asking you to move money to a safe account is always a scam. Hang up and call the number on the back of your card.";if(/link|click|parcel|delivery/.test(x))return"Do not click links or enter card details. Check directly by typing the official website yourself.";return"Pause before acting and call the number on the back of your card to check directly with your bank.";}f.addEventListener("submit",function(e){e.preventDefault();var v=q.value.trim();if(!v)return;add("u","You",v);q.value="";setTimeout(function(){add("b","ScamSOS Helper",ans(v));},120);});<\/script></body></html>';
+          var blob = new Blob([standaloneDoc], { type: "text/html;charset=utf-8" });
+          helperStandaloneBlobUrl = URL.createObjectURL(blob);
+          openHelperNewTabLink.href = helperStandaloneBlobUrl;
+        }
+
+        if (suggestedQuestionsWrap) {
+          suggestedQuestionsWrap.addEventListener("click", function (event) {
+            var btn = event.target.closest("[data-question]");
+            if (btn) {
+              askHelperQuestion(btn.getAttribute("data-question"));
+            }
+          });
+        }
+
+        if (helperChatForm) {
+          helperChatForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var val = helperChatInput.value.trim();
+            if (!val) return;
+            helperChatInput.value = "";
+            askHelperQuestion(val);
+          });
+        }
+
+        if (toggleHelperEmbedBtn) {
+          toggleHelperEmbedBtn.addEventListener("click", function () {
+            helperEmbedBar.classList.toggle("hidden");
+          });
+        }
+
+        if (applyHelperEmbedBtn) {
+          applyHelperEmbedBtn.addEventListener("click", function () {
+            var url = helperEmbedUrlInput.value.trim();
+            if (/^https:\/\//i.test(url)) {
+              helperLiveIframe.src = url;
+              helperLiveIframe.classList.remove("hidden");
+              helperBuiltInWrap.classList.add("hidden");
+              openHelperNewTabLink.href = url;
+            }
+          });
+        }
+
+        if (resetHelperBuiltInBtn) {
+          resetHelperBuiltInBtn.addEventListener("click", function () {
+            helperLiveIframe.src = "";
+            helperLiveIframe.classList.add("hidden");
+            helperBuiltInWrap.classList.remove("hidden");
+            buildStandaloneHelperBlob();
+          });
+        }
+
+        /* -------------------------------------------------------
+         * Download Standalone HTML File
+         * ----------------------------------------------------- */
+        var downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+        var downloadStatusMsg = document.getElementById("downloadStatusMsg");
+
+        if (downloadHtmlBtn) {
+          downloadHtmlBtn.addEventListener("click", function () {
+            var blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+            var blobUrl = URL.createObjectURL(blob);
+            var link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = "index.html";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.setTimeout(function () {
+              URL.revokeObjectURL(blobUrl);
+            }, 1500);
+
+            if (downloadStatusMsg) {
+              downloadStatusMsg.textContent = "Downloaded index.html. Double-click the file anytime to open it offline.";
+              downloadStatusMsg.classList.remove("hidden");
+            }
+          });
+        }
+
+        /* -------------------------------------------------------
+         * Initialize Defaults
+         * ----------------------------------------------------- */
+        reportDateTime.value = getCurrentLocalDateTimeValue();
+        setActivePlan("general");
+        updateTimerDisplay();
+        initHelperChat();
+        buildStandaloneHelperBlob();
+        populateDashboardSlicers();
+        renderDashboard();
+      })();
+    </script>
+  </body>
+</html>
