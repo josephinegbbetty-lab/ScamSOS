@@ -1547,6 +1547,7 @@
         border-radius: 14px;
         font-size: 1.03rem;
         line-height: 1.52;
+        white-space: pre-line;
       }
 
       .chat-msg.bot {
@@ -4069,30 +4070,143 @@
           helperMessagesEl.scrollTop = helperMessagesEl.scrollHeight;
         }
 
-        function getScamSosReply(question) {
-          var q = String(question || "").toLowerCase();
-          if (/\b(otp|code|password|pin|passcode)\b/.test(q)) {
-            return "Never share a one-time code (OTP), PIN, or password with anyone—even if they claim to be your bank. If you already shared a code, call the number on the back of your card right away and change your password.";
+        var HELPER_FINAL_MESSAGE =
+          'Next step: open the Report tab on this page, fill in a few details, and press "Send to bank fraud team". A complete report helps the bank act faster.\n\n' +
+          "Remember: call the number on the back of your card. Never use a number from a message. I can't see your account, and I'm not a replacement for your bank.";
+
+        var HELPER_SENSITIVE_REPLY =
+          "Please do not share passwords, OTPs, PINs or card numbers here. I do not need them, and I cannot use them.\n\n" +
+          "If you typed a real password anywhere, change it now using your bank's real app or a website address you type yourself. Never share a code with anyone who contacts you, even if they say they are from the bank.\n\n" +
+          "If you think someone is trying to scam you, call the number on the back of your bank card, then open the Report tab on this page.";
+
+        var HELPER_TOPICS = [
+          {
+            id: "otp",
+            triggers: [
+              "i shared my otp",
+              "i gave someone my one-time password",
+              "someone asked for my otp",
+              "i told a caller my code",
+              "i sent my verification code",
+              "i gave out my pin",
+              "i think i gave my password to a scammer",
+              "a person pretending to be the bank asked for my code"
+            ],
+            pattern: /\b(shared|gave|told|sent|asked for)\b.*\b(otp|one[- ]time|code|pin|password)\b|\b(shared a one-time code)\b/i,
+            message1:
+              "Act quickly. A code like this lets someone into your account. Do these steps in order:\n\n" +
+              "1. Call the number on the back of your bank card now. Ask them to block your card or secure your account.\n" +
+              "2. Do not share any more codes, even if the person calls back or says they are from the bank.\n" +
+              "3. Open your bank's real app and check your recent transactions.\n" +
+              "4. Change your password and PIN.\n" +
+              "5. Write down the time, how they contacted you, and what the code was for. Take screenshots."
+          },
+          {
+            id: "money",
+            triggers: [
+              "i sent money to a scammer",
+              "i transferred money and now i think it was a scam",
+              "i paid someone and they disappeared",
+              "i made a payment to a fake investment",
+              "i sent money to a person i never met",
+              "i paid for something that never arrived",
+              "i think i lost money to a scam",
+              "i was tricked into sending money"
+            ],
+            pattern: /\b(i sent money|transferred money|paid someone|fake investment|never arrived|lost money to a scam|tricked into sending money)\b/i,
+            message1:
+              "Time matters. Do these steps in order:\n\n" +
+              "1. Call the number on the back of your bank card right now. Ask them to stop or recall the transfer.\n" +
+              "2. Do not send any more money, even if you are told it will fix the problem or release your money.\n" +
+              "3. Keep proof: screenshots, receipts, messages and the account details you paid.\n" +
+              "4. Stop talking to the person, but do not delete the messages.\n" +
+              "5. Ask your bank if you should also report it to the police."
+          },
+          {
+            id: "link",
+            triggers: [
+              "i clicked a link",
+              "i clicked on a suspicious link",
+              "i opened a link in a text message",
+              "i opened a strange attachment",
+              "i tapped a link from my bank by mistake",
+              "i think i clicked a fake link",
+              "i opened a link and now i feel unsure",
+              "a scam link opened on my phone"
+            ],
+            pattern: /\b(clicked|opened|tapped)\b.*\b(link|attachment)\b|\b(scam link|fake link|suspicious link|strange attachment)\b/i,
+            message1:
+              "Stay calm. Clicking a link can be fixed if you act fast. Do these steps in order:\n\n" +
+              "1. Close the page. Do not type anything into it.\n" +
+              "2. If you typed a password, change it now. Use your bank's real app or a website address you type yourself.\n" +
+              "3. Call the number on the back of your bank card and tell them what happened.\n" +
+              "4. Change the password on any account that used the same password. Turn on two-step login.\n" +
+              "5. Do not click more links, and do not reply to the message."
           }
-          if (/\b(safe account|move money|transfer|impersonat|police|tax)\b/.test(q)) {
-            return "Yes, asking you to move money to a 'safe account' is always a scam. Real banks and police never ask you to transfer money for safety. Hang up and call the number on the back of your card.";
+        ];
+
+        function matchesAnyPhrase(q, list) {
+          for (var i = 0; i < list.length; i += 1) {
+            if (q.indexOf(list[i]) !== -1) return true;
           }
+          return false;
+        }
+
+        function getScamSosReplies(question) {
+          var q = String(question || "").toLowerCase().replace(/\s+/g, " ").trim();
+
+          var sensitivePhrases = [
+            "here is my password",
+            "my password is",
+            "my otp is",
+            "my pin is",
+            "my card number is",
+            "here is my verification code",
+            "here is my otp",
+            "here is my pin",
+            "here is my card number",
+            "my verification code is"
+          ];
+          if (
+            matchesAnyPhrase(q, sensitivePhrases) ||
+            /\b(here is|this is|my)\s+(bank\s+)?(password|otp|one[- ]time password|pin|card number|verification code|passcode|cvv)\s*(is|:)/i.test(q) ||
+            /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(q)
+          ) {
+            return [HELPER_SENSITIVE_REPLY];
+          }
+
+          for (var t = 0; t < HELPER_TOPICS.length; t += 1) {
+            var topic = HELPER_TOPICS[t];
+            if (matchesAnyPhrase(q, topic.triggers) || topic.pattern.test(q)) {
+              return [topic.message1, HELPER_FINAL_MESSAGE];
+            }
+          }
+
+          if (/\b(safe account|move money|transfer)\b/.test(q)) {
+            return [
+              "Yes, this is a scam. Do these steps:\n\n" +
+                "1. Do not move any money or share codes.\n" +
+                "2. Hang up or stop replying right now.\n" +
+                "3. Call the number on the back of your bank card or use the bank's official website.\n" +
+                "4. Open the Report tab if you want to report it."
+            ];
+          }
+
           if (/\b(real|genuine|legit|bank|message|text|sms|email)\b/.test(q)) {
-            return "Never trust caller ID, links, or phone numbers inside a message. Close the message, open your official banking app yourself, or call the phone number printed on the back of your bank card.";
+            return [
+              "Follow these steps to check safely:\n\n" +
+                "1. Do not trust links, caller ID, or phone numbers in a message.\n" +
+                "2. Never share passwords, OTPs, PINs or card numbers.\n" +
+                "3. Open your bank's official website yourself, or call the number on the back of your bank card."
+            ];
           }
-          if (/\b(link|click|phish|attachment|download)\b/.test(q)) {
-            return "If you clicked an unknown link, close the page without typing any details. If you entered card or login info, call the number on the back of your card immediately to lock your card and reset your password.";
-          }
-          if (/\b(parcel|delivery|package|post|courier)\b/.test(q)) {
-            return "Fake delivery texts ask for a small fee or link click to steal card details. Check tracking only by typing the delivery company website yourself.";
-          }
-          if (/\b(invest|crypto|bitcoin|profit|prize|won|romance|dating)\b/.test(q)) {
-            return "Be very careful with guaranteed profits, prize claims, or online contacts asking for money or gift cards. Never pay an upfront fee, and speak to your bank if you already sent funds.";
-          }
-          if (/\b(sent|paid|lost|money|card)\b/.test(q)) {
-            return "Use the Act tab right now to start the 60-minute Golden Hour Timer and call the number on the back of your bank card immediately so they can try to stop or recall the payment.";
-          }
-          return "Take a moment before replying or clicking anything. Call the number on the back of your card to check with your bank directly, or use the Check tab to test the warning signs.";
+
+          return [
+            "I am not sure about that, and I can only answer from my scam safety guide. Do these steps:\n\n" +
+              "1. Never share passwords, OTPs, PINs or card numbers.\n" +
+              "2. Stop replying and do not click links.\n" +
+              "3. Call the number on the back of your bank card or use your bank's official website."
+          ];
         }
 
         function askHelperQuestion(text) {
@@ -4103,17 +4217,19 @@
             return;
           }
           appendChatMessage("user", clean);
-          var reply = getScamSosReply(clean);
-          window.setTimeout(function () {
-            appendChatMessage("bot", reply);
-          }, 120);
+          var replies = getScamSosReplies(clean);
+          replies.forEach(function (msg, idx) {
+            window.setTimeout(function () {
+              appendChatMessage("bot", msg);
+            }, 120 + idx * 240);
+          });
         }
 
         function initHelperChat() {
           helperMessagesEl.innerHTML = "";
           appendChatMessage(
             "bot",
-            "Hi, I am ScamSOS Helper. Ask me a question or tap one of the three questions above. Never type passwords, OTPs, or card numbers here."
+            "Hi, I am ScamSOS Helper. Ask me a question or tap one of the three questions above.\n\nNever share passwords, OTPs, PINs or card numbers here."
           );
         }
 
@@ -4121,11 +4237,18 @@
           if (helperStandaloneBlobUrl) {
             URL.revokeObjectURL(helperStandaloneBlobUrl);
           }
+          var helperEnginePayload = JSON.stringify({
+            finalMessage: HELPER_FINAL_MESSAGE,
+            sensitiveReply: HELPER_SENSITIVE_REPLY,
+            topics: HELPER_TOPICS.map(function (t) {
+              return { id: t.id, triggers: t.triggers, message1: t.message1 };
+            })
+          }).replace(/<\/script>/gi, "<\\/script>");
           var standaloneDoc =
             '<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>ScamSOS Helper</title>' +
-            '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#0f172a;margin:0;padding:24px 16px;line-height:1.55}main{max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3ec;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -14px rgba(15,23,42,0.12)}header{background:linear-gradient(135deg,#0b192c 0%,#0b3b66 100%);color:#fff;padding:16px 20px;font-weight:700;font-size:1.1rem}.warn{background:#fef2f2;color:#991b1b;border-bottom:1.5px solid #fca5a5;padding:12px 20px;font-weight:700}#msgs{height:380px;overflow-y:auto;padding:18px;background:#f8fafc;display:flex;flex-direction:column;gap:12px}.m{max-width:85%;padding:12px 16px;border-radius:12px}.b{align-self:flex-start;background:#fff;border:1px solid #dce3ec;box-shadow:0 1px 2px rgba(15,23,42,0.05)}.u{align-self:flex-end;background:#0b3b66;color:#fff}form{display:flex;gap:10px;padding:14px 16px;border-top:1px solid #dce3ec;background:#fff}input{flex:1;min-height:48px;padding:10px 14px;border:1.5px solid #94a3b8;border-radius:9px;font-size:1rem}input:focus{outline:none;border-color:#0b3b66;box-shadow:0 0 0 3px rgba(11,59,102,0.14)}button{min-height:48px;padding:10px 22px;background:#0b3b66;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:1rem;cursor:pointer}</style></head><body>' +
-            '<main><header>ScamSOS Helper</header><div class="warn">Reminder: never type passwords, OTPs or card numbers.</div><div id="msgs"><div class="m b"><strong>ScamSOS Helper:</strong> Ask me any question about a suspicious message, call, or link. Call the number on the back of your card if you are unsure.</div></div><form id="f"><input id="q" placeholder="Type your question..." autocomplete="off"/><button type="submit">Send</button></form></main>' +
-            '<script>var f=document.getElementById("f"),q=document.getElementById("q"),msgs=document.getElementById("msgs");function add(c,w,t){var d=document.createElement("div");d.className="m "+c;var s=document.createElement("strong");s.textContent=w+": ";d.appendChild(s);d.appendChild(document.createTextNode(t));msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}function ans(x){x=x.toLowerCase();if(/otp|code|password|pin/.test(x))return"Never share a one-time code or password. If you did, call the number on the back of your card immediately.";if(/safe account|move money|transfer/.test(x))return"Asking you to move money to a safe account is always a scam. Hang up and call the number on the back of your card.";if(/link|click|parcel|delivery/.test(x))return"Do not click links or enter card details. Check directly by typing the official website yourself.";return"Pause before acting and call the number on the back of your card to check directly with your bank.";}f.addEventListener("submit",function(e){e.preventDefault();var v=q.value.trim();if(!v)return;add("u","You",v);q.value="";setTimeout(function(){add("b","ScamSOS Helper",ans(v));},120);});<\/script></body></html>';
+            '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#0f172a;margin:0;padding:24px 16px;line-height:1.55}main{max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3ec;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -14px rgba(15,23,42,0.12)}header{background:linear-gradient(135deg,#0b192c 0%,#0b3b66 100%);color:#fff;padding:16px 20px;font-weight:700;font-size:1.1rem}.warn{background:#fef2f2;color:#991b1b;border-bottom:1.5px solid #fca5a5;padding:12px 20px;font-weight:700}#msgs{height:400px;overflow-y:auto;padding:18px;background:#f8fafc;display:flex;flex-direction:column;gap:12px}.m{max-width:85%;padding:12px 16px;border-radius:12px;white-space:pre-line}.b{align-self:flex-start;background:#fff;border:1px solid #dce3ec;box-shadow:0 1px 2px rgba(15,23,42,0.05)}.u{align-self:flex-end;background:#0b3b66;color:#fff}form{display:flex;gap:10px;padding:14px 16px;border-top:1px solid #dce3ec;background:#fff}input{flex:1;min-height:48px;padding:10px 14px;border:1.5px solid #94a3b8;border-radius:9px;font-size:1rem}input:focus{outline:none;border-color:#0b3b66;box-shadow:0 0 0 3px rgba(11,59,102,0.14)}button{min-height:48px;padding:10px 22px;background:#0b3b66;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:1rem;cursor:pointer}</style></head><body>' +
+            '<main><header>ScamSOS Helper</header><div class="warn">Reminder: never type passwords, OTPs or card numbers.</div><div id="msgs"><div class="m b"><strong>ScamSOS Helper:</strong> Ask me what happened in simple words. Call the number on the back of your bank card or use the bank\'s official website if you are unsure.</div></div><form id="f"><input id="q" placeholder="Type your question..." autocomplete="off"/><button type="submit">Send</button></form></main>' +
+            '<script>var DATA=' + helperEnginePayload + ',f=document.getElementById("f"),q=document.getElementById("q"),msgs=document.getElementById("msgs");function add(c,w,t){var d=document.createElement("div");d.className="m "+c;var s=document.createElement("strong");s.textContent=w+":\\n";d.appendChild(s);d.appendChild(document.createTextNode(t));msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}function hasAny(x,a){for(var i=0;i<a.length;i++){if(x.indexOf(a[i])!==-1)return true;}return false;}function ans(raw){var x=String(raw||"").toLowerCase().replace(/\\s+/g," ").trim();var sens=["here is my password","my password is","my otp is","my pin is","my card number is","here is my verification code","here is my otp","here is my pin","here is my card number","my verification code is"];if(hasAny(x,sens)||/\\b(here is|this is|my)\\s+(bank\\s+)?(password|otp|one[- ]time password|pin|card number|verification code|passcode|cvv)\\s*(is|:)/i.test(x)||/\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b/.test(x))return[DATA.sensitiveReply];var p={otp:/\\b(shared|gave|told|sent|asked for)\\b.*\\b(otp|one[- ]time|code|pin|password)\\b|\\bshared a one-time code\\b/i,money:/\\b(i sent money|transferred money|paid someone|fake investment|never arrived|lost money to a scam|tricked into sending money)\\b/i,link:/\\b(clicked|opened|tapped)\\b.*\\b(link|attachment)\\b|\\b(scam link|fake link|suspicious link|strange attachment)\\b/i};for(var i=0;i<DATA.topics.length;i++){var t=DATA.topics[i];if(hasAny(x,t.triggers)||(p[t.id]&&p[t.id].test(x)))return[t.message1,DATA.finalMessage];}if(/\\b(safe account|move money|transfer)\\b/.test(x))return["Yes, this is a scam. Do these steps:\\n\\n1. Do not move any money or share codes.\\n2. Hang up or stop replying right now.\\n3. Call the number on the back of your bank card or use the bank\'s official website."];if(/\\b(real|genuine|legit|bank|message|text|sms|email)\\b/.test(x))return["Follow these steps to check safely:\\n\\n1. Do not trust links, caller ID, or phone numbers in a message.\\n2. Never share passwords, OTPs, PINs or card numbers.\\n3. Open your bank\'s official website yourself, or call the number on the back of your bank card."];return["I am not sure about that, and I can only answer from my scam safety guide. Do these steps:\\n\\n1. Never share passwords, OTPs, PINs or card numbers.\\n2. Stop replying and do not click links.\\n3. Call the number on the back of your bank card or use your bank\'s official website."];}f.addEventListener("submit",function(e){e.preventDefault();var v=q.value.trim();if(!v)return;add("u","You",v);q.value="";var r=ans(v);r.forEach(function(m,idx){setTimeout(function(){add("b","ScamSOS Helper",m);},120+idx*240);});});<\/script></body></html>';
           var blob = new Blob([standaloneDoc], { type: "text/html;charset=utf-8" });
           helperStandaloneBlobUrl = URL.createObjectURL(blob);
           openHelperNewTabLink.href = helperStandaloneBlobUrl;
