@@ -2023,25 +2023,39 @@
                 </div>
               </div>
 
-              <div>
-                <label for="reportChannel" class="field-label">How they contacted you</label>
-                <select id="reportChannel" class="select-input">
-                  <option value="Phone call">Phone call</option>
-                  <option value="Text message (SMS)">Text message (SMS)</option>
-                  <option value="WhatsApp or chat app">WhatsApp or chat app</option>
-                  <option value="Email">Email</option>
-                  <option value="Social media">Social media</option>
-                  <option value="Website or pop-up">Website or pop-up</option>
-                  <option value="Other">Other</option>
-                </select>
+              <div class="form-grid-two">
+                <div>
+                  <label for="reportChannel" class="field-label">How they contacted you</label>
+                  <select id="reportChannel" class="select-input">
+                    <option value="Phone call">Phone call</option>
+                    <option value="Text message (SMS)">Text message (SMS)</option>
+                    <option value="WhatsApp or chat app">WhatsApp or chat app</option>
+                    <option value="Email">Email</option>
+                    <option value="Social media">Social media</option>
+                    <option value="Website or pop-up">Website or pop-up</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="reportAge" class="field-label">Age</label>
+                  <input
+                    id="reportAge"
+                    type="number"
+                    min="1"
+                    max="120"
+                    inputmode="numeric"
+                    class="text-input"
+                    placeholder="Your age (e.g. 45)"
+                  />
+                </div>
               </div>
 
               <div>
-                <label for="reportWhatYouDid" class="field-label">What you did</label>
+                <label for="reportWhatYouDid" class="field-label">What happened</label>
                 <textarea
                   id="reportWhatYouDid"
                   class="text-area"
-                  placeholder="Example: I did not share my code, or I transferred $200 and then froze my card."
+                  placeholder="Example: Someone called claiming my card was blocked. I did not share my code, or I transferred $200 and then froze my card."
                 ></textarea>
               </div>
             </div>
@@ -2052,7 +2066,7 @@
               </button>
             </div>
 
-            <!-- Generated Clean Summary -->
+            <!-- Generated Clean Summary & Pre-filled Microsoft Form -->
             <div id="reportOutputBox" class="report-output hidden" aria-live="polite">
               <div class="steps-header">
                 <h3 class="steps-title">Your clean report summary</h3>
@@ -2064,7 +2078,7 @@
                 </button>
                 <a
                   id="sendMicrosoftFormLink"
-                  href="https://forms.office.com/"
+                  href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=0h7j5xvNe0Gsaw3mWVb0zwfI0b4ZP6RPpj0o42aNbHBUREc3NVFWWVFCMFNLVVRQOEhER1VIVDE4Ri4u"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn-primary"
@@ -2073,13 +2087,26 @@
                 </a>
               </div>
               <div id="copyFeedback" class="notice-box notice-success hidden" role="status"></div>
+
+              <div style="margin-top: 22px">
+                <p class="pbi-slicer-label" style="margin-bottom: 8px; font-size: 0.98rem">
+                  Pre-filled Bank Fraud Team Form (your answers above are filled in automatically — review and submit):
+                </p>
+                <div style="border: 1px solid var(--border-line); border-radius: var(--radius-md); overflow: hidden; background: #ffffff">
+                  <iframe
+                    id="msFormEmbedFrame"
+                    title="Pre-filled Bank Fraud Team Microsoft Form"
+                    style="width: 100%; height: 560px; border: 0; display: block"
+                  ></iframe>
+                </div>
+              </div>
             </div>
 
             <!-- When report isn't created yet, still give visible Send to bank fraud team option -->
             <div id="directFormRow" class="btn-row">
               <a
                 id="sendMicrosoftFormLinkDirect"
-                href="https://forms.office.com/"
+                href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=0h7j5xvNe0Gsaw3mWVb0zwfI0b4ZP6RPpj0o42aNbHBUREc3NVFWWVFCMFNLVVRQOEhER1VIVDE4Ri4u"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-secondary"
@@ -2088,8 +2115,8 @@
               </a>
             </div>
 
-            <!-- Editable Microsoft Form Link for Bank Setup -->
-            <div class="ms-form-config">
+            <!-- Owner-Only Microsoft Form Link Config (hidden from public view) -->
+            <div id="msFormConfigSection" class="ms-form-config hidden">
               <button type="button" id="toggleFormUrlBtn" class="link-toggle-btn">
                 Set your Microsoft Form link
               </button>
@@ -2103,8 +2130,8 @@
                     type="url"
                     class="text-input"
                     style="flex: 1 1 260px"
-                    value="https://forms.office.com/"
-                    placeholder="https://forms.office.com/r/your-form-id"
+                    value="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=0h7j5xvNe0Gsaw3mWVb0zwfI0b4ZP6RPpj0o42aNbHBUREc3NVFWWVFCMFNLVVRQOEhER1VIVDE4Ri4u"
+                    placeholder="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=..."
                   />
                   <button type="button" id="saveFormUrlBtn" class="btn-secondary">
                     Save link
@@ -2343,6 +2370,10 @@
           var cloneDownloadFooter = clone.querySelector("#downloadFooter");
           if (cloneDownloadFooter && cloneDownloadFooter.parentNode) {
             cloneDownloadFooter.parentNode.removeChild(cloneDownloadFooter);
+          }
+          var cloneMsFormConfig = clone.querySelector("#msFormConfigSection");
+          if (cloneMsFormConfig && cloneMsFormConfig.parentNode) {
+            cloneMsFormConfig.parentNode.removeChild(cloneMsFormConfig);
           }
           return "<!doctype html>\n" + clone.outerHTML;
         }
@@ -2660,6 +2691,9 @@
         /* -------------------------------------------------------
          * Application State
          * ----------------------------------------------------- */
+        var DEFAULT_MS_FORM_URL =
+          "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=0h7j5xvNe0Gsaw3mWVb0zwfI0b4ZP6RPpj0o42aNbHBUREc3NVFWWVFCMFNLVVRQOEhER1VIVDE4Ri4u";
+
         var state = {
           activeTab: "check",
           detectedType: "general",
@@ -2668,7 +2702,7 @@
           timerRunning: false,
           timerIntervalId: null,
           completedSteps: {},
-          msFormUrl: "https://forms.office.com/",
+          msFormUrl: DEFAULT_MS_FORM_URL,
           incidents: SAMPLE_INCIDENTS.slice()
         };
 
@@ -2714,6 +2748,7 @@
         var reportDateTime = document.getElementById("reportDateTime");
         var reportAmount = document.getElementById("reportAmount");
         var reportChannel = document.getElementById("reportChannel");
+        var reportAge = document.getElementById("reportAge");
         var reportWhatYouDid = document.getElementById("reportWhatYouDid");
         var createReportBtn = document.getElementById("createReportBtn");
         var reportOutputBox = document.getElementById("reportOutputBox");
@@ -2722,7 +2757,9 @@
         var copyFeedback = document.getElementById("copyFeedback");
         var sendMicrosoftFormLink = document.getElementById("sendMicrosoftFormLink");
         var sendMicrosoftFormLinkDirect = document.getElementById("sendMicrosoftFormLinkDirect");
+        var msFormEmbedFrame = document.getElementById("msFormEmbedFrame");
         var directFormRow = document.getElementById("directFormRow");
+        var msFormConfigSection = document.getElementById("msFormConfigSection");
         var toggleFormUrlBtn = document.getElementById("toggleFormUrlBtn");
         var formUrlEditor = document.getElementById("formUrlEditor");
         var msFormUrlInput = document.getElementById("msFormUrlInput");
@@ -2974,6 +3011,8 @@
           if (selectedSignals.indexOf("sent_money") === -1 && !reportAmount.value.trim()) {
             reportAmount.value = "0";
           }
+
+          updatePrefilledMsFormTargets();
         }
 
         checkNowBtn.addEventListener("click", runScamCheck);
@@ -3059,6 +3098,7 @@
         actPlanSelect.addEventListener("change", function () {
           setActivePlan(actPlanSelect.value);
           reportScamType.value = SCAM_PLANS[actPlanSelect.value].reportLabel;
+          updatePrefilledMsFormTargets();
         });
 
         function updateTimerDisplay() {
@@ -3113,7 +3153,7 @@
         });
 
         /* -------------------------------------------------------
-         * Tab 3: Report Builder & Microsoft Form Link
+         * Tab 4: Report Builder & Microsoft Form Pre-fill Link
          * ----------------------------------------------------- */
         function buildReportText() {
           var scamType = reportScamType.value || "Not selected";
@@ -3121,19 +3161,93 @@
           var dtFormatted = dtRaw ? dtRaw.replace("T", " ") : "Not specified";
           var amount = reportAmount.value.trim() || "0";
           var channel = reportChannel.value || "Not specified";
-          var whatIDid = reportWhatYouDid.value.trim() || "No extra details entered";
+          var age = reportAge && reportAge.value.trim() ? reportAge.value.trim() : "";
+          var whatHappened = reportWhatYouDid.value.trim() || "No extra details entered";
 
-          return [
+          var lines = [
             "SCAM & FRAUD REPORT SUMMARY",
             "----------------------------------------",
             "Scam type: " + scamType,
             "Date and time: " + dtFormatted,
             "Amount: " + amount,
-            "How they contacted me: " + channel,
-            "What I did: " + whatIDid,
-            "----------------------------------------"
-          ].join("\n");
+            "How they contacted me: " + channel
+          ];
+          if (age) {
+            lines.push("Age: " + age);
+          }
+          lines.push("What happened: " + whatHappened);
+          lines.push("----------------------------------------");
+          return lines.join("\n");
         }
+
+        function buildPrefilledMsFormUrl(forEmbed) {
+          var baseUrl = state.msFormUrl || DEFAULT_MS_FORM_URL;
+          var formId = "0h7j5xvNe0Gsaw3mWVb0zwfI0b4ZP6RPpj0o42aNbHBUREc3NVFWWVFCMFNLVVRQOEhER1VIVDE4Ri4u";
+
+          if (baseUrl.indexOf(formId) === -1) {
+            if (forEmbed && baseUrl.indexOf("embed=true") === -1) {
+              return baseUrl + (baseUrl.indexOf("?") === -1 ? "?" : "&") + "embed=true";
+            }
+            return baseUrl;
+          }
+
+          var scamTypeVal = reportScamType.value === "Other" ? "Others" : (reportScamType.value || "Phishing");
+          var channelVal = reportChannel.value || "Phone call";
+          if (channelVal === "Text message (SMS)") {
+            channelVal = "Text message(SMS)";
+          } else if (channelVal === "Other") {
+            channelVal = "Others";
+          }
+
+          var dateVal = (reportDateTime.value || getCurrentLocalDateTimeValue()).slice(0, 10);
+          var amountVal = reportAmount.value.trim() || "0";
+          var whatVal = reportWhatYouDid.value.trim();
+          var ageVal = reportAge ? reportAge.value.trim() : "";
+
+          var pairs = [
+            ["r7789a94391134f0fbcb60eece3cbcfe6", scamTypeVal],
+            ["rc494901173e54b40b93bf4fa657589c5", dateVal],
+            ["rd414d4aecfc347df873ac8a171eba381", amountVal],
+            ["r2f715c5e6cbf48faaef6dae002f05d0b", channelVal]
+          ];
+          if (whatVal) {
+            pairs.push(["r6012b19bf1bb427ea89f0443f03060ac", whatVal]);
+          }
+          if (ageVal) {
+            pairs.push(["rc24782b37347480da7bc167842105819", ageVal]);
+          }
+          if (forEmbed) {
+            pairs.push(["embed", "true"]);
+          }
+
+          var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+          var qs = pairs
+            .map(function (kv) {
+              return encodeURIComponent(kv[0]) + "=" + encodeURIComponent(kv[1]);
+            })
+            .join("&");
+          return baseUrl + sep + qs;
+        }
+
+        function updatePrefilledMsFormTargets(refreshIframe) {
+          var directUrl = buildPrefilledMsFormUrl(false);
+          sendMicrosoftFormLink.href = directUrl;
+          sendMicrosoftFormLinkDirect.href = directUrl;
+          if (refreshIframe && msFormEmbedFrame && !reportOutputBox.classList.contains("hidden")) {
+            msFormEmbedFrame.src = buildPrefilledMsFormUrl(true);
+          }
+        }
+
+        [reportScamType, reportDateTime, reportAmount, reportChannel, reportAge, reportWhatYouDid].forEach(function (el) {
+          if (el) {
+            el.addEventListener("input", function () {
+              updatePrefilledMsFormTargets(false);
+            });
+            el.addEventListener("change", function () {
+              updatePrefilledMsFormTargets(false);
+            });
+          }
+        });
 
         function parseAmountNumber(str) {
           var cleaned = String(str || "").replace(/[^0-9.]/g, "");
@@ -3147,6 +3261,7 @@
           reportOutputBox.classList.remove("hidden");
           directFormRow.classList.add("hidden");
           copyFeedback.classList.add("hidden");
+          updatePrefilledMsFormTargets(true);
 
           // Add this report to the Fraud Team sample table for immediate demo continuity
           var amtNum = parseAmountNumber(reportAmount.value);
@@ -3204,9 +3319,10 @@
           reportSummaryText.textContent = summary;
           reportOutputBox.classList.remove("hidden");
           directFormRow.classList.add("hidden");
+          updatePrefilledMsFormTargets(true);
           copyTextToClipboard(summary).then(function () {
             copyFeedback.textContent =
-              "Your report summary was copied. Paste it into the Microsoft Form that just opened.";
+              "Your details were pre-filled in the Microsoft Form (and copied to your clipboard as backup).";
             copyFeedback.classList.remove("hidden");
           });
         }
@@ -3214,19 +3330,22 @@
         sendMicrosoftFormLink.addEventListener("click", handleOpenMicrosoftForm);
         sendMicrosoftFormLinkDirect.addEventListener("click", handleOpenMicrosoftForm);
 
-        toggleFormUrlBtn.addEventListener("click", function () {
-          formUrlEditor.classList.toggle("hidden");
-        });
+        if (toggleFormUrlBtn) {
+          toggleFormUrlBtn.addEventListener("click", function () {
+            formUrlEditor.classList.toggle("hidden");
+          });
+        }
 
-        saveFormUrlBtn.addEventListener("click", function () {
-          var rawUrl = msFormUrlInput.value.trim();
-          if (/^https?:\/\//i.test(rawUrl)) {
-            state.msFormUrl = rawUrl;
-            sendMicrosoftFormLink.href = rawUrl;
-            sendMicrosoftFormLinkDirect.href = rawUrl;
-            formUrlEditor.classList.add("hidden");
-          }
-        });
+        if (saveFormUrlBtn) {
+          saveFormUrlBtn.addEventListener("click", function () {
+            var rawUrl = msFormUrlInput.value.trim();
+            if (/^https?:\/\//i.test(rawUrl)) {
+              state.msFormUrl = rawUrl;
+              updatePrefilledMsFormTargets(true);
+              formUrlEditor.classList.add("hidden");
+            }
+          });
+        }
 
         /* -------------------------------------------------------
          * Tab 5: Fraud Team Power BI Dashboard
@@ -3655,11 +3774,14 @@
           reportDateTime.value = getCurrentLocalDateTimeValue();
           reportAmount.value = "";
           reportChannel.selectedIndex = 0;
+          if (reportAge) reportAge.value = "";
           reportWhatYouDid.value = "";
           reportSummaryText.textContent = "";
           reportOutputBox.classList.add("hidden");
+          if (msFormEmbedFrame) msFormEmbedFrame.src = "";
           directFormRow.classList.remove("hidden");
           copyFeedback.classList.add("hidden");
+          updatePrefilledMsFormTargets(false);
 
           // Reset Ask Helper chat
           initHelperChat();
@@ -3833,6 +3955,10 @@
           downloadFooter.classList.remove("hidden");
         }
 
+        if (msFormConfigSection && isOwnerWorkspace()) {
+          msFormConfigSection.classList.remove("hidden");
+        }
+
         if (downloadHtmlBtn && isOwnerWorkspace()) {
           downloadHtmlBtn.addEventListener("click", function () {
             var blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
@@ -3858,6 +3984,7 @@
          * Initialize Defaults
          * ----------------------------------------------------- */
         reportDateTime.value = getCurrentLocalDateTimeValue();
+        updatePrefilledMsFormTargets(false);
         setActivePlan("general");
         updateTimerDisplay();
         initHelperChat();
