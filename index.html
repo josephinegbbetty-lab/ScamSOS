@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scam Check &amp; Golden Hour</title>
+    <title>Demo Bank · Scam Check &amp; Golden Hour</title>
     <meta
       name="description"
-      content="Check if a message or call is a scam, follow a 60-minute Golden Hour action plan, create a bank report, and view the Fraud Team dashboard."
+      content="Demo Bank Scam Check & Golden Hour tool: check if a message or call is a scam, follow a 60-minute action plan, ask ScamSOS Helper, create a bank report, and view the Fraud Team dashboard."
     />
-    <meta property="og:title" content="Scam Check & Golden Hour" />
+    <meta property="og:title" content="Demo Bank · Scam Check & Golden Hour" />
     <meta
       property="og:description"
-      content="Check if a message or call is a scam, follow a 60-minute Golden Hour action plan, create a bank report, and view the Fraud Team dashboard."
+      content="Demo Bank Scam Check & Golden Hour tool: check if a message or call is a scam, follow a 60-minute action plan, ask ScamSOS Helper, create a bank report, and view the Fraud Team dashboard."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -144,18 +144,34 @@
         align-items: center;
         gap: 10px;
         font-family: var(--font-display);
-        font-size: 1.15rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
         color: var(--text-ink);
         margin: 0;
         white-space: nowrap;
         flex-shrink: 0;
       }
 
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      .brand-bank {
+        font-size: 1.08rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--accent-navy);
+      }
+
+      .brand-sub {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
       .brand-mark {
-        width: 34px;
-        height: 34px;
+        width: 36px;
+        height: 36px;
         border-radius: 9px;
         background: linear-gradient(145deg, var(--accent-navy), #14538e);
         color: #ffffff;
@@ -575,6 +591,31 @@
         border-color: var(--green-border);
         background-color: var(--green-bg);
         color: var(--green-text);
+      }
+
+      .notice-box.notice-error {
+        border-color: var(--red-border);
+        background-color: var(--red-bg);
+        color: var(--red-text);
+      }
+
+      .req-mark {
+        color: var(--red-border);
+        font-weight: 800;
+        margin-left: 3px;
+      }
+
+      .report-required-note {
+        margin: 0 0 18px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .field-invalid {
+        border-color: var(--red-border) !important;
+        background-color: #fffafa !important;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
       }
 
       /* Check Result Banner (Green / Amber / Red) */
@@ -1531,6 +1572,34 @@
         margin: 0;
       }
 
+      .helper-voice-toggle {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 38px;
+        padding: 6px 12px;
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .helper-voice-toggle:hover {
+        background-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .helper-voice-toggle[aria-pressed="false"] {
+        background-color: rgba(15, 23, 42, 0.35);
+        color: #cbd5e1;
+      }
+
       .helper-messages {
         height: 360px;
         overflow-y: auto;
@@ -1575,8 +1644,47 @@
         opacity: 0.78;
       }
 
+      .chat-msg-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-line);
+      }
+
+      .chat-speak-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 4px 12px;
+        background-color: var(--bg-inset);
+        color: var(--accent-navy);
+        border: 1px solid var(--accent-navy-border);
+        border-radius: 7px;
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .chat-speak-btn:hover {
+        background-color: var(--accent-navy-tint);
+        border-color: var(--accent-navy);
+      }
+
+      .chat-speak-btn.speaking {
+        background-color: var(--accent-navy);
+        color: #ffffff;
+        border-color: var(--accent-navy);
+      }
+
       .helper-input-bar {
         display: flex;
+        flex-wrap: wrap;
         gap: 10px;
         padding: 14px 16px;
         background-color: var(--bg-surface);
@@ -1584,7 +1692,8 @@
       }
 
       .helper-input {
-        flex: 1;
+        flex: 1 1 220px;
+        min-width: 0;
         min-height: 48px;
         padding: 10px 14px;
         border: 1.5px solid var(--border-input);
@@ -1599,6 +1708,38 @@
         border-color: var(--accent-navy);
         outline: none;
         box-shadow: 0 0 0 3px rgba(11, 59, 102, 0.14);
+      }
+
+      .helper-mic-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 48px;
+        padding: 10px 16px;
+        background-color: var(--bg-inset);
+        color: var(--accent-navy);
+        border: 1.5px solid var(--accent-navy-border);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .helper-mic-btn:hover {
+        background-color: var(--accent-navy-tint);
+        border-color: var(--accent-navy);
+      }
+
+      .helper-mic-btn.listening {
+        background-color: var(--red-bg);
+        color: var(--red-text);
+        border-color: var(--red-border);
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
       }
 
       .helper-send-btn {
@@ -1619,6 +1760,15 @@
 
       .helper-send-btn:hover {
         background-color: var(--accent-navy-hover);
+      }
+
+      .helper-voice-status {
+        padding: 9px 16px 12px;
+        background-color: var(--accent-navy-tint);
+        color: var(--accent-navy);
+        border-top: 1px solid var(--accent-navy-border);
+        font-size: 0.92rem;
+        font-weight: 600;
       }
 
       .helper-iframe {
@@ -1824,8 +1974,11 @@
           padding: 10px 20px;
           gap: 16px;
         }
-        .brand-title {
-          font-size: 1.2rem;
+        .brand-bank {
+          font-size: 1.15rem;
+        }
+        .brand-sub {
+          font-size: 0.84rem;
         }
         .desktop-tabs {
           order: 0;
@@ -1871,7 +2024,10 @@
                 <path d="m9 12 2 2 4-4" />
               </svg>
             </span>
-            <span>Scam Check</span>
+            <span class="brand-text">
+              <span class="brand-bank">Demo Bank</span>
+              <span class="brand-sub">Scam Check</span>
+            </span>
           </h1>
 
           <nav class="desktop-tabs" aria-label="Main sections">
@@ -1908,7 +2064,7 @@
         <section id="panel-check" class="tab-panel active narrow-focus" aria-labelledby="heading-check">
           <h2 id="heading-check" class="page-heading">Is this a scam?</h2>
           <p class="page-lead">
-            Tell us what happened in plain words and tick any boxes that match. We will check the risk right away.
+            Tell us what happened in plain words and tick any boxes that match. Demo Bank will check the risk right away.
           </p>
 
           <div class="card">
@@ -1980,7 +2136,7 @@
         <section id="panel-act" class="tab-panel" aria-labelledby="heading-act">
           <h2 id="heading-act" class="page-heading">Your 60-minute action plan</h2>
           <p class="page-lead">
-            Follow these steps one by one. Fast action in the first hour gives your bank the best chance to protect your money.
+            Follow these steps one by one. Fast action in the first hour gives Demo Bank the best chance to protect your money.
           </p>
 
           <!-- Mandatory Fixed Line -->
@@ -2135,8 +2291,16 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
-                <span>ScamSOS Helper</span>
+                <span>Demo Bank · ScamSOS Helper</span>
               </h3>
+              <button type="button" id="helperVoiceToggleBtn" class="helper-voice-toggle" aria-pressed="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span id="helperVoiceToggleLabel">Voice replies: On</span>
+              </button>
             </div>
 
             <iframe
@@ -2153,20 +2317,29 @@
                   id="helperChatInput"
                   type="text"
                   class="helper-input"
-                  placeholder="Type your question here (no passwords or OTPs)..."
+                  placeholder="Type or tap Speak to ask (no passwords or OTPs)..."
                   autocomplete="off"
                 />
+                <button type="button" id="helperMicBtn" class="helper-mic-btn" aria-pressed="false">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                  <span id="helperMicLabel">Speak</span>
+                </button>
                 <button type="submit" class="helper-send-btn">Send</button>
               </form>
+              <div id="helperVoiceStatus" class="helper-voice-status hidden" role="status" aria-live="polite"></div>
             </div>
           </div>
         </section>
 
         <!-- TAB 4: REPORT -->
         <section id="panel-report" class="tab-panel narrow-focus" aria-labelledby="heading-report">
-          <h2 id="heading-report" class="page-heading">Create your bank report</h2>
+          <h2 id="heading-report" class="page-heading">Create your Demo Bank report</h2>
           <p class="page-lead">
-            Fill in these short details so you can copy a clean summary or send it directly to your bank fraud team.
+            Fill in these short details so you can copy a clean summary or send it directly to the Demo Bank fraud team.
           </p>
 
           <div class="safety-call-box" role="note" aria-label="Privacy safety reminder">
@@ -2183,10 +2356,41 @@
           </div>
 
           <div class="card">
+            <p class="report-required-note">
+              All fields marked <span class="req-mark" aria-hidden="true">*</span> are required.
+            </p>
             <div class="form-grid">
+              <div class="form-grid-two">
+                <div>
+                  <label for="reportFullName" class="field-label">Full name <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input
+                    id="reportFullName"
+                    type="text"
+                    autocomplete="name"
+                    class="text-input"
+                    placeholder="Your full name"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+                <div>
+                  <label for="reportPhone" class="field-label">Best phone number to reach you <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input
+                    id="reportPhone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    class="text-input"
+                    placeholder="Your phone number"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label for="reportScamType" class="field-label">Scam type</label>
-                <select id="reportScamType" class="select-input">
+                <label for="reportScamType" class="field-label">Scam type <span class="req-mark" aria-hidden="true">*</span></label>
+                <select id="reportScamType" class="select-input" required aria-required="true">
                   <option value="Phishing">Phishing</option>
                   <option value="OTP theft">OTP theft</option>
                   <option value="Fake investment">Fake investment</option>
@@ -2199,25 +2403,27 @@
 
               <div class="form-grid-two">
                 <div>
-                  <label for="reportDateTime" class="field-label">Date and time</label>
-                  <input id="reportDateTime" type="datetime-local" class="text-input" />
+                  <label for="reportDateTime" class="field-label">Date and time <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input id="reportDateTime" type="datetime-local" class="text-input" required aria-required="true" />
                 </div>
                 <div>
-                  <label for="reportAmount" class="field-label">Amount</label>
+                  <label for="reportAmount" class="field-label">Amount <span class="req-mark" aria-hidden="true">*</span></label>
                   <input
                     id="reportAmount"
                     type="text"
                     inputmode="decimal"
                     class="text-input"
                     placeholder="0.00 (enter 0 if nothing sent)"
+                    required
+                    aria-required="true"
                   />
                 </div>
               </div>
 
               <div class="form-grid-two">
                 <div>
-                  <label for="reportChannel" class="field-label">How they contacted you</label>
-                  <select id="reportChannel" class="select-input">
+                  <label for="reportChannel" class="field-label">How they contacted you <span class="req-mark" aria-hidden="true">*</span></label>
+                  <select id="reportChannel" class="select-input" required aria-required="true">
                     <option value="Phone call">Phone call</option>
                     <option value="Text message (SMS)">Text message (SMS)</option>
                     <option value="WhatsApp or chat app">WhatsApp or chat app</option>
@@ -2228,7 +2434,7 @@
                   </select>
                 </div>
                 <div>
-                  <label for="reportAge" class="field-label">Age</label>
+                  <label for="reportAge" class="field-label">Age <span class="req-mark" aria-hidden="true">*</span></label>
                   <input
                     id="reportAge"
                     type="number"
@@ -2237,19 +2443,25 @@
                     inputmode="numeric"
                     class="text-input"
                     placeholder="Your age (e.g. 45)"
+                    required
+                    aria-required="true"
                   />
                 </div>
               </div>
 
               <div>
-                <label for="reportWhatYouDid" class="field-label">What happened</label>
+                <label for="reportWhatYouDid" class="field-label">What happened <span class="req-mark" aria-hidden="true">*</span></label>
                 <textarea
                   id="reportWhatYouDid"
                   class="text-area"
                   placeholder="Example: Someone called claiming my card was blocked. I did not share my code, or I transferred $200 and then froze my card."
+                  required
+                  aria-required="true"
                 ></textarea>
               </div>
             </div>
+
+            <div id="reportValidationMsg" class="notice-box notice-error hidden" role="alert"></div>
 
             <div class="btn-row">
               <button type="button" id="createReportBtn" class="btn-primary">
@@ -2353,7 +2565,7 @@
                 <span aria-hidden="true">·</span>
                 <span style="font-size: 0.9rem; color: #fde047; font-weight: 700">Demo with sample data</span>
               </div>
-              <button type="button" id="togglePbiEmbedBtn" class="timer-btn timer-btn-ghost" style="flex: 0 0 auto; min-height: 36px; padding: 4px 12px; font-size: 0.85rem">
+              <button type="button" id="togglePbiEmbedBtn" class="timer-btn timer-btn-ghost hidden" style="flex: 0 0 auto; min-height: 36px; padding: 4px 12px; font-size: 0.85rem">
                 Connect live Power BI link
               </button>
             </div>
@@ -2402,7 +2614,7 @@
                   <circle cx="116" cy="32" r="2" fill="#38bdf8" />
                   <circle cx="36" cy="48" r="2" fill="#ef4444" />
                 </svg>
-                <h2 id="heading-fraud-team" class="pbi-banner-heading">Fraud Team Dashboard</h2>
+                <h2 id="heading-fraud-team" class="pbi-banner-heading">Demo Bank · Fraud Team Dashboard</h2>
               </div>
 
               <div class="pbi-body">
@@ -2578,6 +2790,14 @@
           var cloneHelperBar = clone.querySelector("#helperEmbedBar");
           if (cloneHelperBar && cloneHelperBar.parentNode) {
             cloneHelperBar.parentNode.removeChild(cloneHelperBar);
+          }
+          var clonePbiBtn = clone.querySelector("#togglePbiEmbedBtn");
+          if (clonePbiBtn && clonePbiBtn.parentNode) {
+            clonePbiBtn.parentNode.removeChild(clonePbiBtn);
+          }
+          var clonePbiBar = clone.querySelector("#pbiEmbedBar");
+          if (clonePbiBar && clonePbiBar.parentNode) {
+            clonePbiBar.parentNode.removeChild(clonePbiBar);
           }
           return "<!doctype html>\n" + clone.outerHTML;
         }
@@ -2897,6 +3117,36 @@
          * ----------------------------------------------------- */
         var DEFAULT_MS_FORM_URL =
           "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=0h7j5xvNe0Gsaw3mWVb0zwfI0b4ZP6RPpj0o42aNbHBUREc3NVFWWVFCMFNLVVRQOEhER1VIVDE4Ri4u";
+        var USER_REPORTS_STORAGE_KEY = "demo_bank_fraud_reports_v1";
+
+        function generateReportDraftId() {
+          return "rpt-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+        }
+
+        function loadSavedUserReports() {
+          try {
+            var raw = window.localStorage.getItem(USER_REPORTS_STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.filter(function (item) {
+              return item && typeof item === "object" && typeof item.date === "string" && typeof item.type === "string";
+            });
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function saveUserReportsToStorage(incidents) {
+          try {
+            var userOnly = incidents.filter(function (row) {
+              return Boolean(row && row.isUserCreated);
+            });
+            window.localStorage.setItem(USER_REPORTS_STORAGE_KEY, JSON.stringify(userOnly));
+          } catch (err) {
+            /* ignore storage quota or private mode errors */
+          }
+        }
 
         var state = {
           activeTab: "check",
@@ -2907,7 +3157,8 @@
           timerIntervalId: null,
           completedSteps: {},
           msFormUrl: DEFAULT_MS_FORM_URL,
-          incidents: SAMPLE_INCIDENTS.slice()
+          currentReportId: generateReportDraftId(),
+          incidents: loadSavedUserReports().concat(SAMPLE_INCIDENTS)
         };
 
         /* -------------------------------------------------------
@@ -2948,12 +3199,15 @@
         var goToReportBtn = document.getElementById("goToReportBtn");
 
         // Report tab
+        var reportFullName = document.getElementById("reportFullName");
+        var reportPhone = document.getElementById("reportPhone");
         var reportScamType = document.getElementById("reportScamType");
         var reportDateTime = document.getElementById("reportDateTime");
         var reportAmount = document.getElementById("reportAmount");
         var reportChannel = document.getElementById("reportChannel");
         var reportAge = document.getElementById("reportAge");
         var reportWhatYouDid = document.getElementById("reportWhatYouDid");
+        var reportValidationMsg = document.getElementById("reportValidationMsg");
         var createReportBtn = document.getElementById("createReportBtn");
         var reportOutputBox = document.getElementById("reportOutputBox");
         var reportSummaryText = document.getElementById("reportSummaryText");
@@ -3051,6 +3305,10 @@
 
           if (tabName === "fraud-team") {
             renderDashboard();
+          }
+
+          if (tabName !== "ask-helper" && typeof stopHelperVoiceAndMic === "function") {
+            stopHelperVoiceAndMic();
           }
 
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3363,6 +3621,8 @@
          * Tab 4: Report Builder & Microsoft Form Pre-fill Link
          * ----------------------------------------------------- */
         function buildReportText() {
+          var fullName = reportFullName && reportFullName.value.trim() ? reportFullName.value.trim() : "";
+          var phone = reportPhone && reportPhone.value.trim() ? reportPhone.value.trim() : "";
           var scamType = reportScamType.value || "Not selected";
           var dtRaw = reportDateTime.value;
           var dtFormatted = dtRaw ? dtRaw.replace("T", " ") : "Not specified";
@@ -3372,13 +3632,19 @@
           var whatHappened = reportWhatYouDid.value.trim() || "No extra details entered";
 
           var lines = [
-            "SCAM & FRAUD REPORT SUMMARY",
-            "----------------------------------------",
-            "Scam type: " + scamType,
-            "Date and time: " + dtFormatted,
-            "Amount: " + amount,
-            "How they contacted me: " + channel
+            "DEMO BANK — SCAM & FRAUD REPORT SUMMARY",
+            "----------------------------------------"
           ];
+          if (fullName) {
+            lines.push("Full name: " + fullName);
+          }
+          if (phone) {
+            lines.push("Best phone number to reach you: " + phone);
+          }
+          lines.push("Scam type: " + scamType);
+          lines.push("Date and time: " + dtFormatted);
+          lines.push("Amount: " + amount);
+          lines.push("How they contacted me: " + channel);
           if (age) {
             lines.push("Age: " + age);
           }
@@ -3406,6 +3672,8 @@
             channelVal = "Others";
           }
 
+          var fullNameVal = reportFullName ? reportFullName.value.trim() : "";
+          var phoneVal = reportPhone ? reportPhone.value.trim() : "";
           var dateVal = (reportDateTime.value || getCurrentLocalDateTimeValue()).slice(0, 10);
           var amountVal = reportAmount.value.trim() || "0";
           var whatVal = reportWhatYouDid.value.trim();
@@ -3417,6 +3685,12 @@
             ["rd414d4aecfc347df873ac8a171eba381", amountVal],
             ["r2f715c5e6cbf48faaef6dae002f05d0b", JSON.stringify(channelVal)]
           ];
+          if (fullNameVal) {
+            pairs.push(["r6910f5bb585c43919c98ae3b90757a1a", fullNameVal]);
+          }
+          if (phoneVal) {
+            pairs.push(["r2f01001453544e08bd26100b4f9dea24", phoneVal]);
+          }
           if (whatVal) {
             pairs.push(["r6012b19bf1bb427ea89f0443f03060ac", whatVal]);
           }
@@ -3462,10 +3736,125 @@
           }, 450);
         }
 
-        [reportScamType, reportDateTime, reportAmount, reportChannel, reportAge, reportWhatYouDid].forEach(function (el) {
+        function clearReportValidation() {
+          [reportFullName, reportPhone, reportScamType, reportDateTime, reportAmount, reportChannel, reportAge, reportWhatYouDid].forEach(function (el) {
+            if (el) {
+              el.classList.remove("field-invalid");
+              el.removeAttribute("aria-invalid");
+            }
+          });
+          if (reportValidationMsg) {
+            reportValidationMsg.textContent = "";
+            reportValidationMsg.classList.add("hidden");
+          }
+        }
+
+        function validateReportFields(focusFirstInvalid) {
+          var missing = [];
+          var firstInvalidEl = null;
+
+          function markInvalid(el, labelText) {
+            missing.push(labelText);
+            if (el) {
+              el.classList.add("field-invalid");
+              el.setAttribute("aria-invalid", "true");
+              if (!firstInvalidEl) firstInvalidEl = el;
+            }
+          }
+
+          function clearValid(el) {
+            if (el) {
+              el.classList.remove("field-invalid");
+              el.removeAttribute("aria-invalid");
+            }
+          }
+
+          if (!reportFullName || !reportFullName.value.trim()) {
+            markInvalid(reportFullName, "Full name");
+          } else {
+            clearValid(reportFullName);
+          }
+
+          var phoneDigits = reportPhone ? reportPhone.value.replace(/\D/g, "") : "";
+          if (!reportPhone || !reportPhone.value.trim() || phoneDigits.length < 6) {
+            markInvalid(reportPhone, "Best phone number to reach you");
+          } else {
+            clearValid(reportPhone);
+          }
+
+          if (!reportScamType || !reportScamType.value) {
+            markInvalid(reportScamType, "Scam type");
+          } else {
+            clearValid(reportScamType);
+          }
+
+          if (!reportDateTime || !reportDateTime.value) {
+            markInvalid(reportDateTime, "Date and time");
+          } else {
+            clearValid(reportDateTime);
+          }
+
+          var rawAmt = reportAmount ? reportAmount.value.trim() : "";
+          var parsedAmt = rawAmt === "" ? NaN : Number(rawAmt.replace(/[,$\s]/g, ""));
+          if (!rawAmt || isNaN(parsedAmt) || parsedAmt < 0) {
+            markInvalid(reportAmount, "Amount (enter 0 if nothing sent)");
+          } else {
+            clearValid(reportAmount);
+          }
+
+          if (!reportChannel || !reportChannel.value) {
+            markInvalid(reportChannel, "How they contacted you");
+          } else {
+            clearValid(reportChannel);
+          }
+
+          var rawAge = reportAge ? reportAge.value.trim() : "";
+          var ageNum = Number(rawAge);
+          if (!rawAge || isNaN(ageNum) || ageNum < 1 || ageNum > 120) {
+            markInvalid(reportAge, "Age (1–120)");
+          } else {
+            clearValid(reportAge);
+          }
+
+          if (!reportWhatYouDid || !reportWhatYouDid.value.trim()) {
+            markInvalid(reportWhatYouDid, "What happened");
+          } else {
+            clearValid(reportWhatYouDid);
+          }
+
+          if (missing.length > 0) {
+            if (reportValidationMsg) {
+              reportValidationMsg.textContent =
+                "Please fill in all required fields before continuing: " + missing.join(", ") + ".";
+              reportValidationMsg.classList.remove("hidden");
+            }
+            if (focusFirstInvalid && firstInvalidEl) {
+              firstInvalidEl.focus();
+              firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            return false;
+          }
+
+          clearReportValidation();
+          return true;
+        }
+
+        [reportFullName, reportPhone, reportScamType, reportDateTime, reportAmount, reportChannel, reportAge, reportWhatYouDid].forEach(function (el) {
           if (el) {
-            el.addEventListener("input", scheduleReportSync);
+            el.addEventListener("input", function () {
+              el.classList.remove("field-invalid");
+              el.removeAttribute("aria-invalid");
+              if (reportValidationMsg && !reportValidationMsg.classList.contains("hidden")) {
+                validateReportFields(false);
+              }
+              scheduleReportSync();
+            });
             el.addEventListener("change", function () {
+              el.classList.remove("field-invalid");
+              el.removeAttribute("aria-invalid");
+              if (reportValidationMsg && !reportValidationMsg.classList.contains("hidden")) {
+                validateReportFields(false);
+              }
               updatePrefilledMsFormTargets(true);
             });
           }
@@ -3477,17 +3866,10 @@
           return isNaN(num) ? 0 : num;
         }
 
-        createReportBtn.addEventListener("click", function () {
-          var summary = buildReportText();
-          reportSummaryText.textContent = summary;
-          reportOutputBox.classList.remove("hidden");
-          directFormRow.classList.add("hidden");
-          copyFeedback.classList.add("hidden");
-          updatePrefilledMsFormTargets(true);
-
-          // Add this report to the Fraud Team sample table for immediate demo continuity
+        function syncReportToDashboard() {
           var amtNum = parseAmountNumber(reportAmount.value);
-          var reportDateStr = (reportDateTime.value || "").slice(0, 10) || "2026-12-01";
+          var todayStr = getCurrentLocalDateTimeValue().slice(0, 10);
+          var reportDateStr = (reportDateTime.value || "").slice(0, 10) || todayStr;
           var channelMap = {
             "Phone call": "Phone Call",
             "Text message (SMS)": "SMS",
@@ -3498,19 +3880,22 @@
             "Other": "Messaging App"
           };
 
+          var elapsedTimerMins = state.timerSeconds < 3600 ? Math.max(1, Math.round((3600 - state.timerSeconds) / 60)) : 15;
+
           var newRecord = {
             isUserCreated: true,
+            reportId: state.currentReportId,
             date: reportDateStr,
             type: reportScamType.value,
             channel: channelMap[reportChannel.value] || reportChannel.value,
             amount: amtNum,
-            minutes: 30,
-            fast: true
+            minutes: elapsedTimerMins,
+            fast: elapsedTimerMins <= 60
           };
 
           var existingIdx = -1;
           for (var i = 0; i < state.incidents.length; i++) {
-            if (state.incidents[i].isUserCreated) {
+            if (state.incidents[i].isUserCreated && state.incidents[i].reportId === state.currentReportId) {
               existingIdx = i;
               break;
             }
@@ -3522,10 +3907,30 @@
             state.incidents.unshift(newRecord);
           }
 
-          if (reportDateStr > pbiEndDate.value) {
+          saveUserReportsToStorage(state.incidents);
+
+          if (pbiStartDate && reportDateStr < pbiStartDate.value) {
+            pbiStartDate.value = reportDateStr;
+          }
+          if (pbiEndDate && reportDateStr > pbiEndDate.value) {
             pbiEndDate.value = reportDateStr;
           }
           populateDashboardSlicers();
+          renderDashboard();
+        }
+
+        createReportBtn.addEventListener("click", function () {
+          if (!validateReportFields(true)) {
+            return;
+          }
+
+          var summary = buildReportText();
+          reportSummaryText.textContent = summary;
+          reportOutputBox.classList.remove("hidden");
+          directFormRow.classList.add("hidden");
+          copyFeedback.classList.add("hidden");
+          updatePrefilledMsFormTargets(true);
+          syncReportToDashboard();
         });
 
         copyReportBtn.addEventListener("click", function () {
@@ -3536,12 +3941,17 @@
           });
         });
 
-        function handleOpenMicrosoftForm() {
+        function handleOpenMicrosoftForm(event) {
+          if (!validateReportFields(true)) {
+            if (event) event.preventDefault();
+            return;
+          }
           var summary = buildReportText();
           reportSummaryText.textContent = summary;
           reportOutputBox.classList.remove("hidden");
           directFormRow.classList.add("hidden");
           updatePrefilledMsFormTargets(true);
+          syncReportToDashboard();
           copyTextToClipboard(summary).then(function () {
             copyFeedback.textContent =
               "Your details were pre-filled in the Microsoft Form (and copied to your clipboard as backup).";
@@ -3696,7 +4106,7 @@
           }
 
           var maxVal = entries[0].value || 1;
-          var axisMax = maxVal >= 1000000 ? 1510000 : maxVal;
+          var axisMax = maxVal >= 1000000 ? Math.max(1510000, maxVal) : maxVal;
 
           entries.forEach(function (item) {
             var row = document.createElement("div");
@@ -3965,24 +4375,33 @@
           }, 120);
         });
 
-        togglePbiEmbedBtn.addEventListener("click", function () {
-          pbiEmbedBar.classList.toggle("hidden");
-        });
+        if (togglePbiEmbedBtn && isOwnerWorkspace()) {
+          togglePbiEmbedBtn.classList.remove("hidden");
+          togglePbiEmbedBtn.addEventListener("click", function () {
+            if (pbiEmbedBar) {
+              pbiEmbedBar.classList.toggle("hidden");
+            }
+          });
+        }
 
-        applyPbiEmbedBtn.addEventListener("click", function () {
-          var url = pbiEmbedUrlInput.value.trim();
-          if (/^https:\/\//i.test(url)) {
-            pbiLiveIframe.src = url;
-            pbiLiveIframe.classList.remove("hidden");
-            pbiDemoBody.classList.add("hidden");
-          }
-        });
+        if (applyPbiEmbedBtn && isOwnerWorkspace()) {
+          applyPbiEmbedBtn.addEventListener("click", function () {
+            var url = pbiEmbedUrlInput.value.trim();
+            if (/^https:\/\//i.test(url)) {
+              pbiLiveIframe.src = url;
+              pbiLiveIframe.classList.remove("hidden");
+              pbiDemoBody.classList.add("hidden");
+            }
+          });
+        }
 
-        resetPbiDemoBtn.addEventListener("click", function () {
-          pbiLiveIframe.src = "";
-          pbiLiveIframe.classList.add("hidden");
-          pbiDemoBody.classList.remove("hidden");
-        });
+        if (resetPbiDemoBtn && isOwnerWorkspace()) {
+          resetPbiDemoBtn.addEventListener("click", function () {
+            pbiLiveIframe.src = "";
+            pbiLiveIframe.classList.add("hidden");
+            pbiDemoBody.classList.remove("hidden");
+          });
+        }
 
         /* -------------------------------------------------------
          * Navigation & Start Over
@@ -4012,13 +4431,17 @@
           resetTimer();
           setActivePlan("general");
 
-          // Reset Report tab
+          // Reset Report tab (start a new draft ID so future reports append cleanly to the dashboard)
+          state.currentReportId = generateReportDraftId();
+          if (reportFullName) reportFullName.value = "";
+          if (reportPhone) reportPhone.value = "";
           reportScamType.selectedIndex = 0;
           reportDateTime.value = getCurrentLocalDateTimeValue();
           reportAmount.value = "";
           reportChannel.selectedIndex = 0;
           if (reportAge) reportAge.value = "";
           reportWhatYouDid.value = "";
+          clearReportValidation();
           reportSummaryText.textContent = "";
           reportOutputBox.classList.add("hidden");
           if (msFormEmbedFrame) msFormEmbedFrame.src = "";
@@ -4027,6 +4450,9 @@
           updatePrefilledMsFormTargets(false);
 
           // Reset Ask Helper chat
+          if (typeof stopHelperVoiceAndMic === "function") {
+            stopHelperVoiceAndMic();
+          }
           initHelperChat();
 
           // Return to Check tab and focus text box
@@ -4037,11 +4463,16 @@
         startOverBtn.addEventListener("click", handleStartOver);
 
         /* -------------------------------------------------------
-         * Tab 3: Ask Helper (ScamSOS Helper Chat & Embed)
+         * Tab 3: Ask Helper (ScamSOS Helper Chat, Voice & Embed)
          * ----------------------------------------------------- */
         var helperMessagesEl = document.getElementById("helperMessages");
         var helperChatForm = document.getElementById("helperChatForm");
         var helperChatInput = document.getElementById("helperChatInput");
+        var helperMicBtn = document.getElementById("helperMicBtn");
+        var helperMicLabel = document.getElementById("helperMicLabel");
+        var helperVoiceToggleBtn = document.getElementById("helperVoiceToggleBtn");
+        var helperVoiceToggleLabel = document.getElementById("helperVoiceToggleLabel");
+        var helperVoiceStatus = document.getElementById("helperVoiceStatus");
         var suggestedQuestionsWrap = document.getElementById("suggestedQuestionsWrap");
         var openHelperNewTabLink = document.getElementById("openHelperNewTabLink");
         var toggleHelperEmbedBtn = document.getElementById("toggleHelperEmbedBtn");
@@ -4052,22 +4483,265 @@
         var helperLiveIframe = document.getElementById("helperLiveIframe");
         var helperBuiltInWrap = document.getElementById("helperBuiltInWrap");
         var helperStandaloneBlobUrl = null;
+        var helperAutoSpeak = "speechSynthesis" in window;
+        var helperActiveSpeakBtn = null;
+        var helperSpeechRecognition = null;
+        var helperIsListening = false;
+        var helperSpeechQueue = [];
+        var helperIsSpeakingQueue = false;
 
-        function appendChatMessage(sender, text) {
+        function setHelperVoiceStatus(msg) {
+          if (!helperVoiceStatus) return;
+          if (!msg) {
+            helperVoiceStatus.textContent = "";
+            helperVoiceStatus.classList.add("hidden");
+          } else {
+            helperVoiceStatus.textContent = msg;
+            helperVoiceStatus.classList.remove("hidden");
+          }
+        }
+
+        function resetActiveSpeakButtons() {
+          if (helperActiveSpeakBtn) {
+            helperActiveSpeakBtn.classList.remove("speaking");
+            var lbl = helperActiveSpeakBtn.querySelector(".chat-speak-label");
+            if (lbl) lbl.textContent = "Listen";
+            helperActiveSpeakBtn = null;
+          }
+        }
+
+        function stopSpeakingHelper() {
+          helperSpeechQueue = [];
+          helperIsSpeakingQueue = false;
+          if ("speechSynthesis" in window) {
+            try {
+              window.speechSynthesis.cancel();
+            } catch (err) {
+              /* ignore */
+            }
+          }
+          resetActiveSpeakButtons();
+        }
+
+        function speakTextBlock(text, btnEl, queueNext) {
+          if (!("speechSynthesis" in window)) {
+            setHelperVoiceStatus("Reading aloud is not supported on this browser.");
+            return;
+          }
+          if (!queueNext) {
+            stopSpeakingHelper();
+          }
+          var utter = new SpeechSynthesisUtterance(String(text || ""));
+          utter.lang = "en-US";
+          utter.rate = 0.96;
+          utter.pitch = 1.0;
+
+          if (btnEl) {
+            helperActiveSpeakBtn = btnEl;
+            btnEl.classList.add("speaking");
+            var lbl = btnEl.querySelector(".chat-speak-label");
+            if (lbl) lbl.textContent = "Stop reading";
+          }
+
+          utter.onend = function () {
+            resetActiveSpeakButtons();
+            if (helperSpeechQueue.length > 0) {
+              var nextItem = helperSpeechQueue.shift();
+              speakTextBlock(nextItem.text, nextItem.btn, true);
+            } else {
+              helperIsSpeakingQueue = false;
+            }
+          };
+          utter.onerror = function () {
+            resetActiveSpeakButtons();
+            helperIsSpeakingQueue = false;
+            helperSpeechQueue = [];
+          };
+
+          window.speechSynthesis.speak(utter);
+        }
+
+        function enqueueHelperSpeech(text, btnEl) {
+          if (!helperAutoSpeak || !("speechSynthesis" in window)) return;
+          if (!helperIsSpeakingQueue && !window.speechSynthesis.speaking) {
+            helperIsSpeakingQueue = true;
+            speakTextBlock(text, btnEl, true);
+          } else {
+            helperSpeechQueue.push({ text: text, btn: btnEl });
+          }
+        }
+
+        function stopHelperListening() {
+          if (helperSpeechRecognition && helperIsListening) {
+            try {
+              helperSpeechRecognition.stop();
+            } catch (err) {
+              /* ignore */
+            }
+          }
+          helperIsListening = false;
+          if (helperMicBtn) {
+            helperMicBtn.classList.remove("listening");
+            helperMicBtn.setAttribute("aria-pressed", "false");
+          }
+          if (helperMicLabel) {
+            helperMicLabel.textContent = "Speak";
+          }
+        }
+
+        function stopHelperVoiceAndMic() {
+          stopSpeakingHelper();
+          stopHelperListening();
+          setHelperVoiceStatus("");
+        }
+
+        function updateVoiceToggleUI() {
+          if (!helperVoiceToggleBtn || !helperVoiceToggleLabel) return;
+          if (!("speechSynthesis" in window)) {
+            helperVoiceToggleBtn.classList.add("hidden");
+            return;
+          }
+          helperVoiceToggleBtn.setAttribute("aria-pressed", helperAutoSpeak ? "true" : "false");
+          helperVoiceToggleLabel.textContent = helperAutoSpeak ? "Voice replies: On" : "Voice replies: Off";
+        }
+
+        if (helperVoiceToggleBtn) {
+          updateVoiceToggleUI();
+          helperVoiceToggleBtn.addEventListener("click", function () {
+            helperAutoSpeak = !helperAutoSpeak;
+            if (!helperAutoSpeak) {
+              stopSpeakingHelper();
+            }
+            updateVoiceToggleUI();
+          });
+        }
+
+        if (helperMicBtn) {
+          var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            helperMicBtn.addEventListener("click", function () {
+              setHelperVoiceStatus(
+                "Voice input is not supported in this browser. Please type your question or tap one of the three suggested questions above."
+              );
+              helperChatInput.focus();
+            });
+          } else {
+            helperMicBtn.addEventListener("click", function () {
+              if (helperIsListening) {
+                stopHelperListening();
+                setHelperVoiceStatus("");
+                return;
+              }
+
+              stopSpeakingHelper();
+
+              try {
+                helperSpeechRecognition = new SpeechRec();
+                helperSpeechRecognition.lang = "en-US";
+                helperSpeechRecognition.interimResults = true;
+                helperSpeechRecognition.maxAlternatives = 1;
+
+                helperSpeechRecognition.onstart = function () {
+                  helperIsListening = true;
+                  helperMicBtn.classList.add("listening");
+                  helperMicBtn.setAttribute("aria-pressed", "true");
+                  helperMicLabel.textContent = "Listening...";
+                  setHelperVoiceStatus("Listening... speak clearly now (do not say passwords, OTPs, or card numbers).");
+                };
+
+                helperSpeechRecognition.onresult = function (event) {
+                  var transcript = "";
+                  var isFinal = false;
+                  for (var i = event.resultIndex; i < event.results.length; i += 1) {
+                    transcript += event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                      isFinal = true;
+                    }
+                  }
+                  var cleaned = transcript.trim();
+                  if (cleaned) {
+                    helperChatInput.value = cleaned;
+                  }
+                  if (isFinal && cleaned) {
+                    stopHelperListening();
+                    setHelperVoiceStatus("");
+                    helperChatInput.value = "";
+                    askHelperQuestion(cleaned);
+                  }
+                };
+
+                helperSpeechRecognition.onerror = function (event) {
+                  var errCode = event && event.error ? event.error : "";
+                  stopHelperListening();
+                  if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+                    setHelperVoiceStatus("Microphone access was blocked. Please allow mic permission in your browser or type your question.");
+                  } else if (errCode === "no-speech") {
+                    setHelperVoiceStatus("No speech was heard. Tap Speak again or type your question.");
+                  } else {
+                    setHelperVoiceStatus("Voice input could not start. Please type your question or tap a suggested question.");
+                  }
+                };
+
+                helperSpeechRecognition.onend = function () {
+                  stopHelperListening();
+                };
+
+                helperSpeechRecognition.start();
+              } catch (err) {
+                stopHelperListening();
+                setHelperVoiceStatus("Voice input is unavailable here. Please type your question.");
+              }
+            });
+          }
+        }
+
+        function appendChatMessage(sender, text, allowAutoSpeak) {
           var div = document.createElement("div");
           div.className = "chat-msg " + (sender === "user" ? "user" : "bot");
 
           var label = document.createElement("span");
           label.className = "chat-sender";
-          label.textContent = sender === "user" ? "You" : "ScamSOS Helper";
+          label.textContent = sender === "user" ? "You" : "Demo Bank · ScamSOS Helper";
 
           var body = document.createElement("span");
           body.textContent = text;
 
           div.appendChild(label);
           div.appendChild(body);
+
+          var speakBtn = null;
+          if (sender === "bot" && "speechSynthesis" in window) {
+            var footer = document.createElement("div");
+            footer.className = "chat-msg-footer";
+
+            speakBtn = document.createElement("button");
+            speakBtn.type = "button";
+            speakBtn.className = "chat-speak-btn";
+            speakBtn.innerHTML =
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+              '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+              "</svg>" +
+              '<span class="chat-speak-label">Listen</span>';
+
+            speakBtn.addEventListener("click", function () {
+              if (speakBtn.classList.contains("speaking")) {
+                stopSpeakingHelper();
+              } else {
+                speakTextBlock(text, speakBtn, false);
+              }
+            });
+
+            footer.appendChild(speakBtn);
+            div.appendChild(footer);
+          }
+
           helperMessagesEl.appendChild(div);
           helperMessagesEl.scrollTop = helperMessagesEl.scrollHeight;
+
+          if (sender === "bot" && allowAutoSpeak && helperAutoSpeak) {
+            enqueueHelperSpeech(text, speakBtn);
+          }
         }
 
         var HELPER_FINAL_MESSAGE =
@@ -4216,11 +4890,12 @@
             copyTextToClipboard(clean);
             return;
           }
-          appendChatMessage("user", clean);
+          stopSpeakingHelper();
+          appendChatMessage("user", clean, false);
           var replies = getScamSosReplies(clean);
           replies.forEach(function (msg, idx) {
             window.setTimeout(function () {
-              appendChatMessage("bot", msg);
+              appendChatMessage("bot", msg, true);
             }, 120 + idx * 240);
           });
         }
@@ -4229,7 +4904,8 @@
           helperMessagesEl.innerHTML = "";
           appendChatMessage(
             "bot",
-            "Hi, I am ScamSOS Helper. Ask me a question or tap one of the three questions above.\n\nNever share passwords, OTPs, PINs or card numbers here."
+            "Hi, I am Demo Bank's ScamSOS Helper. Ask me a question, tap Speak, or tap one of the three questions above.\n\nNever share passwords, OTPs, PINs or card numbers here.",
+            false
           );
         }
 
@@ -4245,10 +4921,10 @@
             })
           }).replace(/<\/script>/gi, "<\\/script>");
           var standaloneDoc =
-            '<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>ScamSOS Helper</title>' +
-            '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#0f172a;margin:0;padding:24px 16px;line-height:1.55}main{max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3ec;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -14px rgba(15,23,42,0.12)}header{background:linear-gradient(135deg,#0b192c 0%,#0b3b66 100%);color:#fff;padding:16px 20px;font-weight:700;font-size:1.1rem}.warn{background:#fef2f2;color:#991b1b;border-bottom:1.5px solid #fca5a5;padding:12px 20px;font-weight:700}#msgs{height:400px;overflow-y:auto;padding:18px;background:#f8fafc;display:flex;flex-direction:column;gap:12px}.m{max-width:85%;padding:12px 16px;border-radius:12px;white-space:pre-line}.b{align-self:flex-start;background:#fff;border:1px solid #dce3ec;box-shadow:0 1px 2px rgba(15,23,42,0.05)}.u{align-self:flex-end;background:#0b3b66;color:#fff}form{display:flex;gap:10px;padding:14px 16px;border-top:1px solid #dce3ec;background:#fff}input{flex:1;min-height:48px;padding:10px 14px;border:1.5px solid #94a3b8;border-radius:9px;font-size:1rem}input:focus{outline:none;border-color:#0b3b66;box-shadow:0 0 0 3px rgba(11,59,102,0.14)}button{min-height:48px;padding:10px 22px;background:#0b3b66;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:1rem;cursor:pointer}</style></head><body>' +
-            '<main><header>ScamSOS Helper</header><div class="warn">Reminder: never type passwords, OTPs or card numbers.</div><div id="msgs"><div class="m b"><strong>ScamSOS Helper:</strong> Ask me what happened in simple words. Call the number on the back of your bank card or use the bank\'s official website if you are unsure.</div></div><form id="f"><input id="q" placeholder="Type your question..." autocomplete="off"/><button type="submit">Send</button></form></main>' +
-            '<script>var DATA=' + helperEnginePayload + ',f=document.getElementById("f"),q=document.getElementById("q"),msgs=document.getElementById("msgs");function add(c,w,t){var d=document.createElement("div");d.className="m "+c;var s=document.createElement("strong");s.textContent=w+":\\n";d.appendChild(s);d.appendChild(document.createTextNode(t));msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}function hasAny(x,a){for(var i=0;i<a.length;i++){if(x.indexOf(a[i])!==-1)return true;}return false;}function ans(raw){var x=String(raw||"").toLowerCase().replace(/\\s+/g," ").trim();var sens=["here is my password","my password is","my otp is","my pin is","my card number is","here is my verification code","here is my otp","here is my pin","here is my card number","my verification code is"];if(hasAny(x,sens)||/\\b(here is|this is|my)\\s+(bank\\s+)?(password|otp|one[- ]time password|pin|card number|verification code|passcode|cvv)\\s*(is|:)/i.test(x)||/\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b/.test(x))return[DATA.sensitiveReply];var p={otp:/\\b(shared|gave|told|sent|asked for)\\b.*\\b(otp|one[- ]time|code|pin|password)\\b|\\bshared a one-time code\\b/i,money:/\\b(i sent money|transferred money|paid someone|fake investment|never arrived|lost money to a scam|tricked into sending money)\\b/i,link:/\\b(clicked|opened|tapped)\\b.*\\b(link|attachment)\\b|\\b(scam link|fake link|suspicious link|strange attachment)\\b/i};for(var i=0;i<DATA.topics.length;i++){var t=DATA.topics[i];if(hasAny(x,t.triggers)||(p[t.id]&&p[t.id].test(x)))return[t.message1,DATA.finalMessage];}if(/\\b(safe account|move money|transfer)\\b/.test(x))return["Yes, this is a scam. Do these steps:\\n\\n1. Do not move any money or share codes.\\n2. Hang up or stop replying right now.\\n3. Call the number on the back of your bank card or use the bank\'s official website."];if(/\\b(real|genuine|legit|bank|message|text|sms|email)\\b/.test(x))return["Follow these steps to check safely:\\n\\n1. Do not trust links, caller ID, or phone numbers in a message.\\n2. Never share passwords, OTPs, PINs or card numbers.\\n3. Open your bank\'s official website yourself, or call the number on the back of your bank card."];return["I am not sure about that, and I can only answer from my scam safety guide. Do these steps:\\n\\n1. Never share passwords, OTPs, PINs or card numbers.\\n2. Stop replying and do not click links.\\n3. Call the number on the back of your bank card or use your bank\'s official website."];}f.addEventListener("submit",function(e){e.preventDefault();var v=q.value.trim();if(!v)return;add("u","You",v);q.value="";var r=ans(v);r.forEach(function(m,idx){setTimeout(function(){add("b","ScamSOS Helper",m);},120+idx*240);});});<\/script></body></html>';
+            '<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Demo Bank · ScamSOS Helper</title>' +
+            '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#0f172a;margin:0;padding:24px 16px;line-height:1.55}main{max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3ec;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -14px rgba(15,23,42,0.12)}header{background:linear-gradient(135deg,#0b192c 0%,#0b3b66 100%);color:#fff;padding:15px 20px;font-weight:700;font-size:1.08rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.vtog{min-height:36px;padding:6px 12px;background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:8px;font-weight:700;font-size:0.86rem;cursor:pointer}.warn{background:#fef2f2;color:#991b1b;border-bottom:1.5px solid #fca5a5;padding:12px 20px;font-weight:700}#msgs{height:400px;overflow-y:auto;padding:18px;background:#f8fafc;display:flex;flex-direction:column;gap:12px}.m{max-width:85%;padding:12px 16px;border-radius:12px;white-space:pre-line}.b{align-self:flex-start;background:#fff;border:1px solid #dce3ec;box-shadow:0 1px 2px rgba(15,23,42,0.05)}.u{align-self:flex-end;background:#0b3b66;color:#fff}.lrow{margin-top:8px;padding-top:8px;border-top:1px solid #dce3ec}.lbtn{min-height:34px;padding:4px 12px;background:#f8fafc;color:#0b3b66;border:1px solid #bfd6ec;border-radius:7px;font-weight:700;font-size:0.84rem;cursor:pointer}.lbtn.on{background:#0b3b66;color:#fff;border-color:#0b3b66}form{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;border-top:1px solid #dce3ec;background:#fff}input{flex:1 1 220px;min-height:48px;padding:10px 14px;border:1.5px solid #94a3b8;border-radius:9px;font-size:1rem}input:focus{outline:none;border-color:#0b3b66;box-shadow:0 0 0 3px rgba(11,59,102,0.14)}.mic{min-height:48px;padding:10px 16px;background:#f8fafc;color:#0b3b66;border:1.5px solid #bfd6ec;border-radius:9px;font-weight:700;font-size:0.95rem;cursor:pointer}.mic.on{background:#fef2f2;color:#991b1b;border-color:#dc2626}.send{min-height:48px;padding:10px 22px;background:#0b3b66;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:1rem;cursor:pointer}#vst{padding:9px 16px;background:#eef5fc;color:#0b3b66;border-top:1px solid #bfd6ec;font-weight:600;font-size:0.9rem;display:none}</style></head><body>' +
+            '<main><header><span>Demo Bank · ScamSOS Helper</span><button type="button" id="vtog" class="vtog">Voice replies: On</button></header><div class="warn">Reminder: never type passwords, OTPs or card numbers.</div><div id="msgs"><div class="m b"><strong>Demo Bank · ScamSOS Helper:</strong> Ask me what happened in simple words, or tap Speak. Call the number on the back of your bank card or use the bank\'s official website if you are unsure.</div></div><form id="f"><input id="q" placeholder="Type or tap Speak to ask..." autocomplete="off"/><button type="button" id="mic" class="mic">Speak</button><button type="submit" class="send">Send</button></form><div id="vst"></div></main>' +
+            '<script>var DATA=' + helperEnginePayload + ',f=document.getElementById("f"),q=document.getElementById("q"),msgs=document.getElementById("msgs"),mic=document.getElementById("mic"),vtog=document.getElementById("vtog"),vst=document.getElementById("vst"),autoV="speechSynthesis" in window,sq=[],busy=false,ab=null,rec=null,lis=false;if(!autoV)vtog.style.display="none";function st(m){vst.textContent=m||"";vst.style.display=m?"block":"none";}function stopV(){sq=[];busy=false;if("speechSynthesis" in window)try{speechSynthesis.cancel();}catch(e){}if(ab){ab.classList.remove("on");ab.textContent="Listen";ab=null;}}function spk(t,b,qn){if(!("speechSynthesis" in window))return;if(!qn)stopV();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=0.96;if(b){ab=b;b.classList.add("on");b.textContent="Stop reading";}u.onend=function(){if(ab){ab.classList.remove("on");ab.textContent="Listen";ab=null;}if(sq.length){var n=sq.shift();spk(n.t,n.b,true);}else busy=false;};u.onerror=function(){stopV();};speechSynthesis.speak(u);}vtog.addEventListener("click",function(){autoV=!autoV;if(!autoV)stopV();vtog.textContent=autoV?"Voice replies: On":"Voice replies: Off";});function add(c,w,t,sp){var d=document.createElement("div");d.className="m "+c;var s=document.createElement("strong");s.textContent=w+":\\n";d.appendChild(s);d.appendChild(document.createTextNode(t));var lb=null;if(c==="b"&&("speechSynthesis" in window)){var lr=document.createElement("div");lr.className="lrow";lb=document.createElement("button");lb.type="button";lb.className="lbtn";lb.textContent="Listen";lb.addEventListener("click",function(){if(lb.classList.contains("on"))stopV();else spk(t,lb,false);});lr.appendChild(lb);d.appendChild(lr);}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;if(c==="b"&&sp&&autoV){if(!busy&&!speechSynthesis.speaking){busy=true;spk(t,lb,true);}else sq.push({t:t,b:lb});}}function hasAny(x,a){for(var i=0;i<a.length;i++){if(x.indexOf(a[i])!==-1)return true;}return false;}function ans(raw){var x=String(raw||"").toLowerCase().replace(/\\s+/g," ").trim();var sens=["here is my password","my password is","my otp is","my pin is","my card number is","here is my verification code","here is my otp","here is my pin","here is my card number","my verification code is"];if(hasAny(x,sens)||/\\b(here is|this is|my)\\s+(bank\\s+)?(password|otp|one[- ]time password|pin|card number|verification code|passcode|cvv)\\s*(is|:)/i.test(x)||/\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b/.test(x))return[DATA.sensitiveReply];var p={otp:/\\b(shared|gave|told|sent|asked for)\\b.*\\b(otp|one[- ]time|code|pin|password)\\b|\\bshared a one-time code\\b/i,money:/\\b(i sent money|transferred money|paid someone|fake investment|never arrived|lost money to a scam|tricked into sending money)\\b/i,link:/\\b(clicked|opened|tapped)\\b.*\\b(link|attachment)\\b|\\b(scam link|fake link|suspicious link|strange attachment)\\b/i};for(var i=0;i<DATA.topics.length;i++){var t=DATA.topics[i];if(hasAny(x,t.triggers)||(p[t.id]&&p[t.id].test(x)))return[t.message1,DATA.finalMessage];}if(/\\b(safe account|move money|transfer)\\b/.test(x))return["Yes, this is a scam. Do these steps:\\n\\n1. Do not move any money or share codes.\\n2. Hang up or stop replying right now.\\n3. Call the number on the back of your bank card or use the bank\'s official website."];if(/\\b(real|genuine|legit|bank|message|text|sms|email)\\b/.test(x))return["Follow these steps to check safely:\\n\\n1. Do not trust links, caller ID, or phone numbers in a message.\\n2. Never share passwords, OTPs, PINs or card numbers.\\n3. Open your bank\'s official website yourself, or call the number on the back of your bank card."];return["I am not sure about that, and I can only answer from my scam safety guide. Do these steps:\\n\\n1. Never share passwords, OTPs, PINs or card numbers.\\n2. Stop replying and do not click links.\\n3. Call the number on the back of your bank card or use your bank\'s official website."];}function ask(v){stopV();add("u","You",v,false);var r=ans(v);r.forEach(function(m,idx){setTimeout(function(){add("b","Demo Bank · ScamSOS Helper",m,true);},120+idx*240);});}f.addEventListener("submit",function(e){e.preventDefault();var v=q.value.trim();if(!v)return;q.value="";ask(v);});var SR=window.SpeechRecognition||window.webkitSpeechRecognition;mic.addEventListener("click",function(){if(!SR){st("Voice input is not supported in this browser. Please type your question.");q.focus();return;}if(lis&&rec){try{rec.stop();}catch(e){}lis=false;mic.classList.remove("on");mic.textContent="Speak";st("");return;}stopV();rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.onstart=function(){lis=true;mic.classList.add("on");mic.textContent="Listening...";st("Listening... speak clearly now (do not say passwords, OTPs, or card numbers).");};rec.onresult=function(ev){var tr="",fn=false;for(var i=ev.resultIndex;i<ev.results.length;i++){tr+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fn=true;}if(tr.trim())q.value=tr.trim();if(fn&&tr.trim()){lis=false;mic.classList.remove("on");mic.textContent="Speak";st("");q.value="";ask(tr.trim());}};rec.onerror=function(){lis=false;mic.classList.remove("on");mic.textContent="Speak";st("Voice input could not start. Please type your question.");};rec.onend=function(){lis=false;mic.classList.remove("on");mic.textContent="Speak";};rec.start();});<\/script></body></html>';
           var blob = new Blob([standaloneDoc], { type: "text/html;charset=utf-8" });
           helperStandaloneBlobUrl = URL.createObjectURL(blob);
           openHelperNewTabLink.href = helperStandaloneBlobUrl;
@@ -4354,6 +5030,20 @@
         /* -------------------------------------------------------
          * Initialize Defaults
          * ----------------------------------------------------- */
+        var todayIso = getCurrentLocalDateTimeValue().slice(0, 10);
+        if (pbiEndDate && todayIso > pbiEndDate.value) {
+          pbiEndDate.value = todayIso;
+        }
+        state.incidents.forEach(function (row) {
+          if (row && row.isUserCreated && row.date) {
+            if (pbiStartDate && row.date < pbiStartDate.value) {
+              pbiStartDate.value = row.date;
+            }
+            if (pbiEndDate && row.date > pbiEndDate.value) {
+              pbiEndDate.value = row.date;
+            }
+          }
+        });
         reportDateTime.value = getCurrentLocalDateTimeValue();
         updatePrefilledMsFormTargets(false);
         setActivePlan("general");
