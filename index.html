@@ -2395,6 +2395,23 @@
                   />
                 </div>
                 <div>
+                  <label for="reportAge" class="field-label">Age <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input
+                    id="reportAge"
+                    type="number"
+                    min="1"
+                    max="120"
+                    inputmode="numeric"
+                    class="text-input"
+                    placeholder="Your age (e.g. 45)"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-two">
+                <div>
                   <label for="reportPhone" class="field-label">Best phone number to reach you <span class="req-mark" aria-hidden="true">*</span></label>
                   <input
                     id="reportPhone"
@@ -2407,19 +2424,18 @@
                     aria-required="true"
                   />
                 </div>
-              </div>
-
-              <div>
-                <label for="reportScamType" class="field-label">Scam type <span class="req-mark" aria-hidden="true">*</span></label>
-                <select id="reportScamType" class="select-input" required aria-required="true">
-                  <option value="Phishing">Phishing</option>
-                  <option value="OTP theft">OTP theft</option>
-                  <option value="Fake investment">Fake investment</option>
-                  <option value="Impersonation">Impersonation</option>
-                  <option value="Romance">Romance</option>
-                  <option value="Parcel">Parcel</option>
-                  <option value="Other">Other</option>
-                </select>
+                <div>
+                  <label for="reportScamType" class="field-label">Scam type <span class="req-mark" aria-hidden="true">*</span></label>
+                  <select id="reportScamType" class="select-input" required aria-required="true">
+                    <option value="Phishing">Phishing</option>
+                    <option value="OTP theft">OTP theft</option>
+                    <option value="Fake investment">Fake investment</option>
+                    <option value="Impersonation">Impersonation</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Parcel">Parcel</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
               </div>
 
               <div class="form-grid-two">
@@ -2441,33 +2457,17 @@
                 </div>
               </div>
 
-              <div class="form-grid-two">
-                <div>
-                  <label for="reportChannel" class="field-label">How they contacted you <span class="req-mark" aria-hidden="true">*</span></label>
-                  <select id="reportChannel" class="select-input" required aria-required="true">
-                    <option value="Phone call">Phone call</option>
-                    <option value="Text message (SMS)">Text message (SMS)</option>
-                    <option value="WhatsApp or chat app">WhatsApp or chat app</option>
-                    <option value="Email">Email</option>
-                    <option value="Social media">Social media</option>
-                    <option value="Website or pop-up">Website or pop-up</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="reportAge" class="field-label">Age <span class="req-mark" aria-hidden="true">*</span></label>
-                  <input
-                    id="reportAge"
-                    type="number"
-                    min="1"
-                    max="120"
-                    inputmode="numeric"
-                    class="text-input"
-                    placeholder="Your age (e.g. 45)"
-                    required
-                    aria-required="true"
-                  />
-                </div>
+              <div>
+                <label for="reportChannel" class="field-label">How they contacted you <span class="req-mark" aria-hidden="true">*</span></label>
+                <select id="reportChannel" class="select-input" required aria-required="true">
+                  <option value="Phone call">Phone call</option>
+                  <option value="Text message (SMS)">Text message (SMS)</option>
+                  <option value="WhatsApp or chat app">WhatsApp or chat app</option>
+                  <option value="Email">Email</option>
+                  <option value="Social media">Social media</option>
+                  <option value="Website or pop-up">Website or pop-up</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
 
               <div>
@@ -3683,6 +3683,9 @@
           if (fullName) {
             lines.push("Full name: " + fullName);
           }
+          if (age) {
+            lines.push("Age: " + age);
+          }
           if (phone) {
             lines.push("Best phone number to reach you: " + phone);
           }
@@ -3690,9 +3693,6 @@
           lines.push("Date and time: " + dtFormatted);
           lines.push("Amount: " + amount);
           lines.push("How they contacted me: " + channel);
-          if (age) {
-            lines.push("Age: " + age);
-          }
           lines.push("What happened: " + whatHappened);
           lines.push("----------------------------------------");
           return lines.join("\n");
@@ -3820,6 +3820,14 @@
             clearValid(reportFullName);
           }
 
+          var rawAge = reportAge ? reportAge.value.trim() : "";
+          var ageNum = Number(rawAge);
+          if (!rawAge || isNaN(ageNum) || ageNum < 1 || ageNum > 120) {
+            markInvalid(reportAge, "Age (1–120)");
+          } else {
+            clearValid(reportAge);
+          }
+
           var phoneDigits = reportPhone ? reportPhone.value.replace(/\D/g, "") : "";
           if (!reportPhone || !reportPhone.value.trim() || phoneDigits.length < 6) {
             markInvalid(reportPhone, "Best phone number to reach you");
@@ -3851,14 +3859,6 @@
             markInvalid(reportChannel, "How they contacted you");
           } else {
             clearValid(reportChannel);
-          }
-
-          var rawAge = reportAge ? reportAge.value.trim() : "";
-          var ageNum = Number(rawAge);
-          if (!rawAge || isNaN(ageNum) || ageNum < 1 || ageNum > 120) {
-            markInvalid(reportAge, "Age (1–120)");
-          } else {
-            clearValid(reportAge);
           }
 
           if (!reportWhatYouDid || !reportWhatYouDid.value.trim()) {
