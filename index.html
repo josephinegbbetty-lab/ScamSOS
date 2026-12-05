@@ -618,6 +618,12 @@
         box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
       }
 
+      .checkbox-grid.field-invalid {
+        border: 1.5px solid var(--red-border);
+        border-radius: var(--radius-md);
+        padding: 10px;
+      }
+
       /* Check Result Banner (Green / Amber / Red) */
       .result-card {
         margin-top: 24px;
@@ -2089,17 +2095,24 @@
           </p>
 
           <div class="card">
+            <p class="report-required-note">
+              All fields marked <span class="req-mark" aria-hidden="true">*</span> are required.
+            </p>
             <label for="scamDescription" class="field-label">
-              What happened? Describe it in your own words.
+              What happened? Describe it in your own words. <span class="req-mark" aria-hidden="true">*</span>
             </label>
             <textarea
               id="scamDescription"
               class="text-area"
               placeholder="Example: Someone called saying my bank card was blocked and asked for my 6-digit code."
+              required
+              aria-required="true"
             ></textarea>
 
-            <div class="checkbox-group-title">Tick anything that happened:</div>
-            <div class="checkbox-grid" id="checkSignals">
+            <div id="checkSignalsLabel" class="checkbox-group-title">
+              Tick anything that happened: <span class="req-mark" aria-hidden="true">*</span>
+            </div>
+            <div class="checkbox-grid" id="checkSignals" role="group" aria-labelledby="checkSignalsLabel" aria-required="true">
               <label class="check-row">
                 <input type="checkbox" name="signal" value="otp" />
                 <span class="check-row-text">Asked for OTP or password</span>
@@ -2126,8 +2139,8 @@
               </label>
             </div>
 
-            <div id="checkValidationMsg" class="notice-box hidden" role="alert">
-              Please describe what happened or tick at least one box above before checking.
+            <div id="checkValidationMsg" class="notice-box notice-error hidden" role="alert">
+              Please describe what happened and tick at least one box above before checking.
             </div>
 
             <div class="btn-row">
@@ -2642,7 +2655,7 @@
                 <!-- Demo Label + Slicers -->
                 <div class="pbi-top-band">
                   <div class="pbi-demo-card">
-                    <span>Demo data + live reports (Dec 3, 2026)</span>
+                    <span>Demo data + live reports</span>
                     <button type="button" id="resetPbiFiltersBtn" class="pbi-reset-btn">
                       Reset filters
                     </button>
@@ -3362,11 +3375,45 @@
         /* -------------------------------------------------------
          * Tab 1: Check Logic
          * ----------------------------------------------------- */
+        function clearCheckValidation() {
+          if (scamDescriptionEl) {
+            scamDescriptionEl.classList.remove("field-invalid");
+            scamDescriptionEl.removeAttribute("aria-invalid");
+          }
+          if (checkSignalsWrap) {
+            checkSignalsWrap.classList.remove("field-invalid");
+            checkSignalsWrap.removeAttribute("aria-invalid");
+          }
+          if (checkValidationMsg) {
+            checkValidationMsg.classList.add("hidden");
+          }
+        }
+
+        if (scamDescriptionEl) {
+          scamDescriptionEl.addEventListener("input", function () {
+            if (scamDescriptionEl.value.trim()) {
+              scamDescriptionEl.classList.remove("field-invalid");
+              scamDescriptionEl.removeAttribute("aria-invalid");
+              if (checkSignalsWrap && !checkSignalsWrap.classList.contains("field-invalid")) {
+                checkValidationMsg.classList.add("hidden");
+              }
+            }
+          });
+        }
+
         checkSignalsWrap.addEventListener("change", function (event) {
           if (event.target && event.target.type === "checkbox") {
             var row = event.target.closest(".check-row");
             if (row) {
               row.classList.toggle("checked", event.target.checked);
+            }
+            var anyChecked = checkSignalsWrap.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+            if (anyChecked) {
+              checkSignalsWrap.classList.remove("field-invalid");
+              checkSignalsWrap.removeAttribute("aria-invalid");
+              if (scamDescriptionEl && !scamDescriptionEl.classList.contains("field-invalid")) {
+                checkValidationMsg.classList.add("hidden");
+              }
             }
           }
         });
@@ -3380,13 +3427,40 @@
             return el.value;
           });
 
-          if (!text && selectedSignals.length === 0) {
+          var missingCheckFields = [];
+          if (!text) {
+            missingCheckFields.push("What happened");
+            scamDescriptionEl.classList.add("field-invalid");
+            scamDescriptionEl.setAttribute("aria-invalid", "true");
+          } else {
+            scamDescriptionEl.classList.remove("field-invalid");
+            scamDescriptionEl.removeAttribute("aria-invalid");
+          }
+
+          if (selectedSignals.length === 0) {
+            missingCheckFields.push("Tick anything that happened");
+            checkSignalsWrap.classList.add("field-invalid");
+            checkSignalsWrap.setAttribute("aria-invalid", "true");
+          } else {
+            checkSignalsWrap.classList.remove("field-invalid");
+            checkSignalsWrap.removeAttribute("aria-invalid");
+          }
+
+          if (missingCheckFields.length > 0) {
+            checkValidationMsg.textContent =
+              "Please complete all required fields before checking: " + missingCheckFields.join(" and ") + ".";
             checkValidationMsg.classList.remove("hidden");
             checkResultCard.classList.add("hidden");
+            if (!text) {
+              scamDescriptionEl.focus();
+            } else {
+              var firstBox = checkSignalsWrap.querySelector('input[type="checkbox"]');
+              if (firstBox) firstBox.focus();
+            }
             return;
           }
 
-          checkValidationMsg.classList.add("hidden");
+          clearCheckValidation();
 
           var totalPoints = 0;
           var detectedType = "general";
@@ -4538,7 +4612,7 @@
             var row = cb.closest(".check-row");
             if (row) row.classList.remove("checked");
           });
-          checkValidationMsg.classList.add("hidden");
+          clearCheckValidation();
           checkResultCard.classList.add("hidden");
 
           // Reset Act tab
